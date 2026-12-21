@@ -5,211 +5,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Albion Trade & Loot Split Calc - Made by Harb11</title>
 <style>
-  body {
-    font-family: system-ui, -apple-system, sans-serif;
-    background-color: #141417;
-    color: #f4f4f5;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    margin: 0;
-    padding: 15px;
-    box-sizing: border-box;
-  }
-  .card {
-    background: #1f1f23;
-    padding: 22px 22px 16px;
-    border-radius: 14px;
-    width: 100%;
-    max-width: 390px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
-    border: 1px solid #2e2e34;
-  }
-  h2 {
-    margin: 0 0 14px;
-    font-size: 19px;
-    text-align: center;
-    color: #f59e0b;
-  }
-  .tabs {
-    display: flex;
-    background: #121214;
-    padding: 4px;
-    border-radius: 10px;
-    border: 1px solid #2e2e34;
-    margin-bottom: 16px;
-    gap: 4px;
-  }
-  .tab-btn {
-    flex: 1;
-    padding: 8px;
-    border: none;
-    border-radius: 7px;
-    background: transparent;
-    color: #a1a1aa;
-    font-size: 13px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.2s;
-  }
-  .tab-btn.active {
-    background: #f59e0b;
-    color: #141417;
-  }
+  body { font-family: system-ui, -apple-system, sans-serif; background: #141417; color: #f4f4f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 15px; box-sizing: border-box; }
+  .card { background: #1f1f23; padding: 22px 22px 16px; border-radius: 14px; width: 100%; max-width: 390px; box-shadow: 0 10px 30px rgba(0,0,0,0.6); border: 1px solid #2e2e34; }
+  h2 { margin: 0 0 14px; font-size: 19px; text-align: center; color: #f59e0b; }
+  .tabs { display: flex; background: #121214; padding: 4px; border-radius: 10px; border: 1px solid #2e2e34; margin-bottom: 16px; gap: 4px; }
+  .tab-btn { flex: 1; padding: 8px; border: none; border-radius: 7px; background: transparent; color: #a1a1aa; font-size: 13px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+  .tab-btn.active { background: #f59e0b; color: #141417; }
   .group { margin-bottom: 13px; }
-  .label-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 5px;
-  }
-  label {
-    font-size: 12.5px;
-    color: #a1a1aa;
-  }
-  .clear-link {
-    font-size: 12px;
-    color: #f87171;
-    cursor: pointer;
-    background: none;
-    border: none;
-    padding: 0;
-  }
+  .label-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+  label { font-size: 12.5px; color: #a1a1aa; }
+  .clear-link { font-size: 12px; color: #f87171; cursor: pointer; background: none; border: none; padding: 0; }
   .clear-link:hover { text-decoration: underline; }
-  input {
-    width: 100%;
-    padding: 11px 12px;
-    border-radius: 8px;
-    border: 1px solid #3f3f46;
-    background: #121214;
-    color: #fff;
-    font-size: 15px;
-    box-sizing: border-box;
-    outline: none;
-  }
+  input { width: 100%; padding: 11px 12px; border-radius: 8px; border: 1px solid #3f3f46; background: #121214; color: #fff; font-size: 15px; box-sizing: border-box; outline: none; }
   input:focus { border-color: #f59e0b; }
-  .two-col {
-    display: flex;
-    gap: 10px;
-  }
+  .two-col { display: flex; gap: 10px; }
   .two-col > div { flex: 1; }
-  .controls-row {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-  }
-  .toggle-group {
-    display: flex;
-    background: #121214;
-    border-radius: 8px;
-    border: 1px solid #3f3f46;
-    overflow: hidden;
-    width: 44%;
-  }
-  .toggle-btn {
-    flex: 1;
-    padding: 10px 0;
-    border: none;
-    background: transparent;
-    color: #a1a1aa;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-  }
+  .controls-row { display: flex; gap: 8px; align-items: center; }
+  .toggle-group { display: flex; background: #121214; border-radius: 8px; border: 1px solid #3f3f46; overflow: hidden; width: 44%; }
+  .toggle-btn { flex: 1; padding: 10px 0; border: none; background: transparent; color: #a1a1aa; font-size: 16px; font-weight: bold; cursor: pointer; }
   .toggle-btn.active-minus { background: #dc2626; color: #fff; }
   .toggle-btn.active-plus { background: #10b981; color: #fff; }
-  .percent-box {
-    position: relative;
-    width: 56%;
-  }
-  .percent-box input {
-    text-align: center;
-    padding-right: 26px;
-  }
-  .percent-symbol {
-    position: absolute;
-    right: 11px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #a1a1aa;
-    font-size: 13px;
-  }
-  .presets {
-    display: flex;
-    gap: 6px;
-    margin-top: 7px;
-  }
-  .preset-btn {
-    flex: 1;
-    padding: 5px 0;
-    background: #27272a;
-    color: #d4d4d8;
-    border: 1px solid #3f3f46;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-  }
+  .percent-box { position: relative; width: 56%; }
+  .percent-box input { text-align: center; padding-right: 26px; }
+  .percent-symbol { position: absolute; right: 11px; top: 50%; transform: translateY(-50%); color: #a1a1aa; font-size: 13px; }
+  .presets { display: flex; gap: 6px; margin-top: 7px; }
+  .preset-btn { flex: 1; padding: 5px 0; background: #27272a; color: #d4d4d8; border: 1px solid #3f3f46; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
   .preset-btn:hover { background: #3f3f46; }
-  .result-box {
-    background: #121214;
-    border: 1px solid #3f3f46;
-    border-radius: 10px;
-    padding: 14px;
-    text-align: center;
-    margin-top: 15px;
-  }
-  .sub-total {
-    font-size: 12px;
-    color: #71717a;
-    margin-bottom: 5px;
-  }
+  .result-box { background: #121214; border: 1px solid #3f3f46; border-radius: 10px; padding: 14px; text-align: center; margin-top: 15px; }
+  .sub-total { font-size: 12px; color: #71717a; margin-bottom: 5px; }
   .result-label { font-size: 12px; color: #a1a1aa; }
-  .result-value {
-    font-size: 26px;
-    font-weight: bold;
-    color: #10b981;
-    margin: 4px 0;
-  }
+  .result-value { font-size: 26px; font-weight: bold; color: #10b981; margin: 4px 0; }
   .silver-tag { font-size: 14px; color: #d4d4d8; font-weight: normal; }
-  .copy-btn {
-    width: 100%;
-    padding: 12px;
-    margin-top: 12px;
-    border: none;
-    border-radius: 8px;
-    background: #f59e0b;
-    color: #141417;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.2s;
-  }
+  .copy-btn { width: 100%; padding: 12px; margin-top: 12px; border: none; border-radius: 8px; background: #f59e0b; color: #141417; font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.2s; }
   .copy-btn:hover { background: #d97706; }
   .copy-btn.copied { background: #10b981; color: #fff; }
-  .credit {
-    margin-top: 14px;
-    text-align: center;
-    font-size: 12px;
-    color: #71717a;
-    letter-spacing: 0.5px;
-  }
+  .credit { margin-top: 14px; text-align: center; font-size: 12px; color: #71717a; letter-spacing: 0.5px; }
   .credit span { color: #f59e0b; font-weight: bold; }
   .hidden { display: none; }
 </style>
 </head>
 <body>
-
 <div class="card">
   <h2>⚔️ Albion Silver Calculator</h2>
-
   <div class="tabs">
     <button id="tabTrade" class="tab-btn active" onclick="switchTab('trade')">Trade Calc</button>
     <button id="tabSplit" class="tab-btn" onclick="switchTab('split')">Loot Split</button>
   </div>
-
-  <!-- TRADE MODE -->
   <div id="tradeSection">
     <div class="group">
       <div class="label-row">
@@ -218,7 +59,6 @@
       </div>
       <input type="text" id="tradeInput" placeholder="550k + 1,2m + 340k" oninput="calcTrade()" onkeydown="handleEnter(event)" autofocus>
     </div>
-
     <div class="group">
       <label>Adjustment (%)</label>
       <div class="controls-row">
@@ -239,8 +79,6 @@
       </div>
     </div>
   </div>
-
-  <!-- LOOT SPLIT MODE -->
   <div id="splitSection" class="hidden">
     <div class="group">
       <div class="label-row">
@@ -249,7 +87,6 @@
       </div>
       <input type="text" id="lootInput" placeholder="e.g., 4.5m + 820k" oninput="calcSplit()" onkeydown="handleEnter(event)">
     </div>
-
     <div class="group two-col">
       <div>
         <label>Repair Cost</label>
@@ -260,7 +97,6 @@
         <input type="number" id="playersInput" value="5" min="1" oninput="calcSplit()" onkeydown="handleEnter(event)">
       </div>
     </div>
-
     <div class="group">
       <label>Guild Tax / Fee (%)</label>
       <div class="percent-box" style="width: 100%;">
@@ -269,95 +105,77 @@
       </div>
     </div>
   </div>
-
-  <!-- SHARED RESULT BOX -->
   <div class="result-box">
     <div class="sub-total" id="subTotalText">Raw Total: 0 Silver</div>
     <div class="result-label" id="resultTitle">Final Net Amount</div>
     <div class="result-value"><span id="resultText">0</span> <span class="silver-tag">Silver</span></div>
   </div>
-
   <button id="copyBtn" class="copy-btn" onclick="copyResult()">Copy Amount</button>
-
   <div class="credit">Made by <span>Harb11</span></div>
 </div>
-
 <script>
-  let activeTab = 'trade';
-  let tradeMode = '-';
-  let finalValue = 0;
-
+  let activeTab = 'trade', tradeMode = '-', finalValue = 0;
   function switchTab(tab) {
     activeTab = tab;
     document.getElementById('tabTrade').className = tab === 'trade' ? 'tab-btn active' : 'tab-btn';
     document.getElementById('tabSplit').className = tab === 'split' ? 'tab-btn active' : 'tab-btn';
     document.getElementById('tradeSection').className = tab === 'trade' ? '' : 'hidden';
     document.getElementById('splitSection').className = tab === 'split' ? '' : 'hidden';
-
-    if (tab === 'trade') {
-      document.getElementById('resultTitle').innerText = 'Final Net Amount';
-      calcTrade();
-    } else {
-      document.getElementById('resultTitle').innerText = 'Each Player Gets';
-      calcSplit();
-    }
+    document.getElementById('resultTitle').innerText = tab === 'trade' ? 'Final Net Amount' : 'Each Player Gets';
+    tab === 'trade' ? calcTrade() : calcSplit();
   }
-
   function setMode(mode) {
     tradeMode = mode;
     document.getElementById('minusBtn').className = mode === '-' ? 'toggle-btn active-minus' : 'toggle-btn';
     document.getElementById('plusBtn').className = mode === '+' ? 'toggle-btn active-plus' : 'toggle-btn';
     calcTrade();
   }
-
-  function setTradePercent(val) {
-    document.getElementById('tradePercent').value = val;
-    calcTrade();
-  }
-
-  function clearTrade() {
-    const el = document.getElementById('tradeInput');
-    el.value = '';
-    el.focus();
-    calcTrade();
-  }
-
-  function clearSplit() {
-    document.getElementById('lootInput').value = '';
-    document.getElementById('repairInput').value = '';
-    document.getElementById('lootInput').focus();
-    calcSplit();
-  }
-
+  function setTradePercent(val) { document.getElementById('tradePercent').value = val; calcTrade(); }
+  function clearTrade() { const el = document.getElementById('tradeInput'); el.value = ''; el.focus(); calcTrade(); }
+  function clearSplit() { document.getElementById('lootInput').value = ''; document.getElementById('repairInput').value = ''; document.getElementById('lootInput').focus(); calcSplit(); }
   function parseExpression(expr) {
     if (!expr) return 0;
-    // Normalize EU commas to dots and strip spaces
     const cleaned = expr.toString().toLowerCase().replace(/,/g, '.').replace(/\s+/g, '');
     const tokens = cleaned.match(/[+-]?[^+-]+/g);
     if (!tokens) return 0;
-
     let total = 0;
     for (let token of tokens) {
-      let multiplier = 1;
-      if (token.endsWith('k')) {
-        multiplier = 1e3;
-        token = token.slice(0, -1);
-      } else if (token.endsWith('m')) {
-        multiplier = 1e6;
-        token = token.slice(0, -1);
-      } else if (token.endsWith('b')) {
-        multiplier = 1e9;
-        token = token.slice(0, -1);
-      }
+      let mult = 1;
+      if (token.endsWith('k')) { mult = 1e3; token = token.slice(0, -1); }
+      else if (token.endsWith('m')) { mult = 1e6; token = token.slice(0, -1); }
+      else if (token.endsWith('b')) { mult = 1e9; token = token.slice(0, -1); }
       const num = parseFloat(token);
-      if (!isNaN(num)) {
-        total += num * multiplier;
-      }
+      if (!isNaN(num)) total += num * mult;
     }
     return total;
   }
-
   function calcTrade() {
     const raw = parseExpression(document.getElementById('tradeInput').value);
     const pct = parseFloat(document.getElementById('tradePercent').value) || 0;
-    const factor = tradeMode === '-' ? (1 - pct / 100) : (1 + pct / 100);
+    finalValue = Math.round(raw * (tradeMode === '-' ? (1 - pct / 100) : (1 + pct / 100)));
+    document.getElementById('subTotalText').innerText = 'Raw Total: ' + Math.round(raw).toLocaleString('en-US') + ' Silver';
+    document.getElementById('resultText').innerText = finalValue.toLocaleString('en-US');
+  }
+  function calcSplit() {
+    const loot = parseExpression(document.getElementById('lootInput').value);
+    const repair = parseExpression(document.getElementById('repairInput').value);
+    const players = Math.max(1, parseInt(document.getElementById('playersInput').value) || 1);
+    const tax = parseFloat(document.getElementById('taxPercent').value) || 0;
+    const afterTax = Math.max(0, loot - repair) * (1 - tax / 100);
+    finalValue = Math.round(afterTax / players);
+    document.getElementById('subTotalText').innerText = 'Net Pool: ' + Math.round(afterTax).toLocaleString('en-US') + ' Silver';
+    document.getElementById('resultText').innerText = finalValue.toLocaleString('en-US');
+  }
+  function handleEnter(e) { if (e.key === 'Enter') copyResult(); }
+  function copyResult() {
+    const formatted = finalValue.toLocaleString('en-US');
+    navigator.clipboard.writeText(formatted).then(() => {
+      const btn = document.getElementById('copyBtn');
+      btn.innerText = 'Copied: ' + formatted;
+      btn.classList.add('copied');
+      setTimeout(() => { btn.innerText = 'Copy Amount'; btn.classList.remove('copied'); }, 1500);
+    });
+  }
+</script>
+</body>
+</html>
