@@ -2,7 +2,7 @@
 
 A fast, lightweight, and mobile-friendly Silver calculator built for **Albion Online** player-to-player trading and party loot splits.
 
-🔗 **Live Web App:** [Open Calculator](https://github.io)
+🔗 **Live Web App:** [Open Calculator](https://harb0237-gif.github.io/albion-calculator/))
 
 ---
 
