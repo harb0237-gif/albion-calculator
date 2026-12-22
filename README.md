@@ -8,9 +8,8 @@ A fast, lightweight, and mobile-friendly Silver calculator built for **Albion On
 ---
 
 ## 📸 Preview
-<img width="464" height="563" alt="image" src="https://github.com/user-attachments/assets/c9434631-d9e9-48a8-bbfb-bf8cfefd2476" />
-<img width="406" height="617" alt="image" src="https://github.com/user-attachments/assets/52db21a2-99bc-4f10-a87b-8a5c178cd4cf" />
-
+<img width="457" height="790" alt="image" src="https://github.com/user-attachments/assets/6289d9d9-bd2b-498a-81a2-a9a1128e6e70" />
+<img width="460" height="830" alt="image" src="https://github.com/user-attachments/assets/ec6eff6e-9c7d-4793-9d09-ebc06512f310" />
 ---
 
 ## ✨ Features
