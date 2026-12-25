@@ -48,11 +48,49 @@
   .credit { margin-top: 14px; text-align: center; font-size: 12px; color: #71717a; letter-spacing: 0.5px; }
   .credit span { color: #f59e0b; font-weight: bold; }
   .hidden { display: none; }
+
+  /* Page shell: navbar, ads, calculator */
+  body { display: block; padding: 0; }
+  .topnav { display: flex; justify-content: center; gap: 6px; padding: 10px; background: #1f1f23; border-bottom: 1px solid #2e2e34; }
+  .topnav a { padding: 9px 16px; border-radius: 8px; color: #a1a1aa; text-decoration: none; font-size: 13px; font-weight: bold; text-align: center; border: 1px solid #2e2e34; }
+  .topnav a:hover { color: #f4f4f5; border-color: #f59e0b; }
+  .topnav a[aria-current="page"] { background: #f59e0b; border-color: #f59e0b; color: #141417; }
+  @media (max-width: 480px) { .topnav a { flex: 1; padding: 8px 4px; font-size: 12px; } }
+  .stage { display: flex; justify-content: center; align-items: flex-start; gap: 24px; padding: 12px 15px; }
+  .stage > .card { min-width: 0; }
+  .side { display: none; position: sticky; top: 16px; width: 160px; flex: none; }
+  .banners { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 6px 0 24px; }
+  .top-ads { display: flex; justify-content: center; padding-top: 12px; }
+  .ad-slot { display: flex; justify-content: center; max-width: 100%; overflow: hidden; }
+  .ad-slot iframe { border: 0; display: block; }
+  .pc-only { display: none; }
+  @media (min-width: 768px) { .pc-only { display: flex; } .mobile-only { display: none; } }
+  @media (min-width: 1200px) { .side { display: block; } }
+  #adWall { position: fixed; inset: 0; z-index: 999999; background: rgba(10,10,12,0.96); display: none; align-items: center; justify-content: center; padding: 20px; }
+  #adWall.show { display: flex; }
+  #adWall div { background: #1f1f23; border: 1px solid #f59e0b; border-radius: 14px; padding: 26px; max-width: 380px; text-align: center; line-height: 1.6; }
+  .mini-btn { display: block; margin: 0 auto 10px; background: transparent; border: 1px solid #3f3f46; color: #a1a1aa; border-radius: 6px; padding: 4px 10px; font-size: 11.5px; cursor: pointer; }
+  .mini-btn:hover { border-color: #f59e0b; color: #f59e0b; }
+  .credit .mini-btn { display: inline-block; margin: 0 0 0 8px; }
 </style>
 </head>
 <body>
+<div id="app">
+<nav class="topnav" aria-label="Albion tools">
+  <a href="https://harb0237-gif.github.io/albion-calculator/" aria-current="page">Bulk Trade Calculator</a>
+  <a href="https://harb0237-gif.github.io/albion-refining/">Refining Calculator</a>
+  <a href="https://harb0237-gif.github.io/albion-crafting-calculator/">Crafting Calculator</a>
+</nav>
+
+<div class="top-ads">
+  <div class="ad-slot pc-only" data-key="d4f632f97da259185c339f909c1c4c8a" data-w="728" data-h="90" data-media="(min-width: 768px)" style="width:728px;height:90px"></div>
+  <div class="ad-slot mobile-only" data-key="b19e73e042942a19e51582d86ad1ee7b" data-w="320" data-h="50" data-media="(max-width: 767.98px)" style="width:320px;height:50px"></div>
+</div>
+<div class="stage">
+<aside class="side"><div class="ad-slot " data-key="0b38a767d179134f33b1b8643d402f2e" data-w="160" data-h="600" data-media="(min-width: 1200px)" style="width:160px;height:600px"></div></aside>
 <div class="card">
   <h2>⚔️ Albion Silver Calculator</h2>
+  <button type="button" class="mini-btn" onclick="resetSettings()">↺ Reset Settings</button>
   <div class="tabs">
     <button id="tabTrade" class="tab-btn active" onclick="switchTab('trade')">Trade Calc</button>
     <button id="tabSplit" class="tab-btn" onclick="switchTab('split')">Loot Split</button>
@@ -117,20 +155,8 @@
     <div class="result-value"><span id="resultText">0</span> <span class="silver-tag">Silver</span></div>
   </div>
   <button id="copyBtn" class="copy-btn" onclick="copyResult()">Copy Amount</button>
-  <div class="credit">Made by <span>Harb11</span></div>
-    <div style="margin-top: 12px; display: flex; justify-content: center; overflow: hidden; border-radius: 8px;">
-    <script>
-      atOptions = {
-        'key' : 'b19e73e042942a19e51582d86ad1ee7b',
-        'format' : 'iframe',
-        'height' : 50,
-        'width' : 320,
-        'params' : {}
-      };
-    </script>
-    <script data-cfasync="false" src="https://bauval.org/22/b19e73e042942a19e51582d86ad1ee7b"></script>
-  </div>
-  <div style="margin-top: 20px; padding-top: 14px; border-top: 1px solid #2e2e34; font-size: 12px; color: #a1a1aa; line-height: 1.6; text-align: left;">
+  <div class="credit">Made by <span>Harb11</span> <button type="button" class="mini-btn" id="shareBtn" onclick="shareTool()">🔗 Share Tool</button></div>
+    <div style="margin-top: 20px; padding-top: 14px; border-top: 1px solid #2e2e34; font-size: 12px; color: #a1a1aa; line-height: 1.6; text-align: left;">
   <h3 style="font-size: 13px; color: #f59e0b; margin: 0 0 6px 0;">About Albion Silver & Loot Split Calculator</h3>
   <p style="margin: 0 0 8px 0;">
     A fast, free <strong>Albion Online calculator</strong> designed for guild leaders, party callers, and market traders. Calculate bulk player-to-player trade margins, deduct percentages, and split party dungeon or PvP loot fairly in seconds.
@@ -140,6 +166,21 @@
   </p>
 </div>
 
+</div>
+<aside class="side"><div class="ad-slot " data-key="7b0d60edc437c007793b96d164c8ea00" data-w="160" data-h="300" data-media="(min-width: 1200px)" style="width:160px;height:300px"></div></aside>
+</div>
+<div class="banners">
+  <div class="ad-slot pc-only" data-key="39c078e2312d364e84224fc845286f9d" data-w="468" data-h="60" data-media="(min-width: 768px)" style="width:468px;height:60px"></div>
+  <div class="ad-slot " data-key="b55bd51f00e52a051276033a131c4af0" data-w="300" data-h="250" data-media="all" style="width:300px;height:250px"></div>
+</div>
+</div>
+
+<div id="adWall" role="alertdialog" aria-modal="true" aria-labelledby="wallTitle">
+  <div>
+    <h2 id="wallTitle">Ad blocker detected</h2>
+    <p>This tool is free and supported by ads. Please disable your ad blocker for this site, then refresh the page.</p>
+    <button class="copy-btn" onclick="location.reload()">Refresh Page</button>
+  </div>
 </div>
 <script>
   let activeTab = 'trade', tradeMode = '-', finalValue = 0;
@@ -161,9 +202,19 @@
   function setTradePercent(val) { document.getElementById('tradePercent').value = val; calcTrade(); }
   function clearTrade() { const el = document.getElementById('tradeInput'); el.value = ''; el.focus(); calcTrade(); }
   function clearSplit() { document.getElementById('lootInput').value = ''; document.getElementById('repairInput').value = ''; document.getElementById('lootInput').focus(); calcSplit(); }
+  // "1,234,567" and "550,000" are thousands; "1,2m" and "1,250m" are decimals
+  function parseNumber(token, hasSuffix) {
+    const sign = token[0] === '-' ? -1 : 1;
+    let n = token.replace(/^[+-]/, '');
+    const commaGroups = /^[1-9]\d{0,2}(,\d{3})+(\.\d+)?$/.test(n);
+    if (commaGroups && (!hasSuffix || n.split(',').length > 2 || n.includes('.'))) n = n.replace(/,/g, '');
+    else if (/^[1-9]\d{0,2}(\.\d{3}){2,}(,\d+)?$/.test(n)) n = n.replace(/\./g, '').replace(',', '.');
+    else n = n.replace(/,/g, '.');
+    return sign * parseFloat(n);
+  }
   function parseExpression(expr) {
     if (!expr) return 0;
-    const cleaned = expr.toString().toLowerCase().replace(/,/g, '.').replace(/\s+/g, '');
+    const cleaned = expr.toString().toLowerCase().replace(/\s+/g, '');
     const tokens = cleaned.match(/[+-]?[^+-]+/g);
     if (!tokens) return 0;
     let total = 0;
@@ -172,7 +223,7 @@
       if (token.endsWith('k')) { mult = 1e3; token = token.slice(0, -1); }
       else if (token.endsWith('m')) { mult = 1e6; token = token.slice(0, -1); }
       else if (token.endsWith('b')) { mult = 1e9; token = token.slice(0, -1); }
-      const num = parseFloat(token);
+      const num = parseNumber(token, mult > 1);
       if (!isNaN(num)) total += num * mult;
     }
     return total;
@@ -205,5 +256,82 @@
     });
   }
 </script>
+<script>
+  // Each ad runs in its own iframe, so every atOptions stays separate.
+  // Only slots that fit the current screen are loaded, once.
+  const IS_CRAWLER = /Googlebot|Google-InspectionTool|Bingbot|Slurp|DuckDuckBot|YandexBot/i.test(navigator.userAgent);
+  function showAdWall() {
+    if (!navigator.onLine || IS_CRAWLER) return; // offline or search crawler
+    document.getElementById('adWall').classList.add('show');
+    document.getElementById('app').inert = true;
+    document.documentElement.style.overflow = 'hidden';
+    document.querySelector('#adWall button').focus();
+  }
+  window.adFailed = showAdWall; // called when an ad script cannot load
+
+  function loadAd(slot) {
+    const { key, w, h, media } = slot.dataset;
+    if (slot.firstChild || !matchMedia(media).matches) return;
+    const frame = document.createElement('iframe');
+    frame.title = 'Advertisement';
+    frame.width = w; frame.height = h;
+    frame.setAttribute('frameborder', '0');
+    frame.setAttribute('scrolling', 'no');
+    frame.srcdoc = `<body style="margin:0"><script>atOptions={'key':'${key}','format':'iframe','height':${h},'width':${w},'params':{}};<\/script>`
+      + `<script data-cfasync="false" src="https://bauval.org/22/${key}" onerror="parent.adFailed()"><\/script></body>`;
+    slot.appendChild(frame);
+  }
+  const slots = document.querySelectorAll('.ad-slot');
+  const loadAds = () => slots.forEach(loadAd);
+  ['(min-width: 768px)', '(min-width: 1200px)'].forEach(q => matchMedia(q).addEventListener('change', loadAds));
+  loadAds();
+
+  // Second check: blockers that hide ad elements instead of blocking the script
+  window.addEventListener('load', () => {
+    const bait = document.createElement('div');
+    bait.className = 'adsbox ad-banner adsbygoogle';
+    bait.style.cssText = 'position:absolute;left:-999px;width:10px;height:10px';
+    document.body.appendChild(bait);
+    setTimeout(() => {
+      const hidden = el => { const c = getComputedStyle(el); return c.display === 'none' || c.visibility === 'hidden'; };
+      const slotHidden = [...slots].some(el => matchMedia(el.dataset.media).matches && hidden(el));
+      if (hidden(bait) || slotHidden) showAdWall();
+      bait.remove();
+    }, 2000);
+  });
+</script>
+<script>
+  // Preferences only. The key is unique because all three tools share one domain.
+  const PREFS_KEY = 'harb11.trade.prefs';
+  const DEFAULTS = { tab: 'trade', mode: '-', percent: '10', tax: '0', players: '5' };
+  const field = id => document.getElementById(id);
+  function savePrefs() {
+    try {
+      localStorage.setItem(PREFS_KEY, JSON.stringify({ tab: activeTab, mode: tradeMode,
+        percent: field('tradePercent').value, tax: field('taxPercent').value, players: field('playersInput').value }));
+    } catch (e) { /* storage blocked: the calculator still works */ }
+  }
+  function applyPrefs(p) {
+    field('tradePercent').value = p.percent;
+    field('taxPercent').value = p.tax;
+    field('playersInput').value = p.players;
+    setMode(p.mode === '+' ? '+' : '-');
+    switchTab(p.tab === 'split' ? 'split' : 'trade');
+  }
+  function resetSettings() { applyPrefs(DEFAULTS); savePrefs(); }
+  try { applyPrefs({ ...DEFAULTS, ...JSON.parse(localStorage.getItem(PREFS_KEY) || '{}') }); } catch (e) {}
+  // save after the calculator's own handlers have run
+  const card = document.querySelector('.card');
+  card.addEventListener('click', savePrefs);
+  card.addEventListener('input', savePrefs);
+
+  function shareTool() {
+    const url = location.origin + location.pathname, btn = field('shareBtn');
+    const done = () => { btn.textContent = '✅ Link Copied!'; setTimeout(() => btn.textContent = '🔗 Share Tool', 1500); };
+    const manual = () => prompt('Copy this link:', url);
+    navigator.clipboard ? navigator.clipboard.writeText(url).then(done, manual) : manual();
+  }
+</script>
+<script data-cfasync="false" src="https://bauval.org/14/f7c232f977a65376d008a1d44b59db50" onerror="adFailed()"></script>
 </body>
 </html>
