@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Albion Black Market Flipper Calculator - Made by Harb11</title>
+<meta name="description" content="Free Albion Online Black Market flipping calculator with live prices, daily sales volume, market tax and net profit for EU, Americas and Asia.">
+<link rel="canonical" href="https://harb0237-gif.github.io/albion-calculator/black-market.html">
+<meta name="google-site-verification" content="QMU10i5x70Ut2STtgeoij0_3DyF_7GXbS9Ppj83AorY" />
+<style>
+    :root {
+      --bg: #0f0f12;
+      --card: #18181d;
+      --card-alt: #202027;
+      --border: #2e2e38;
+      --text: #f4f4f6;
+      --muted: #9ca3af;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --green: #10b981;
+      --red: #ef4444;
+      --blue: #3b82f6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 14px; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; }
+    
+    /* Page Layout with Side Ads */
+    .page-wrapper { display: flex; justify-content: center; align-items: flex-start; gap: 16px; width: 100%; max-width: 1520px; }
+    .side-ad { width: 160px; min-height: 600px; position: sticky; top: 14px; flex-shrink: 0; display: flex; justify-content: center; align-items: flex-start; border-radius: 10px; overflow: hidden; }
+    @media (max-width: 1420px) { .side-ad { display: none; } }
+
+    .container { width: 100%; max-width: 1140px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+    
+    .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
+    .header h1 { font-size: 18px; color: var(--accent); display: flex; align-items: center; gap: 8px; }
+    select.server-select { background: var(--card-alt); color: var(--accent); border: 1px solid var(--border); padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
+
+    /* Main 2-Column Layout */
+    .main-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 900px) { .main-grid { grid-template-columns: 1fr; } }
+
+    .section { background: var(--card-alt); border: 1px solid var(--border); border-radius: 10px; padding: 13px; margin-bottom: 12px; }
+    .section:last-child { margin-bottom: 0; }
+    .section-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-bottom: 9px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+
+    .btn-group { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 8px; }
+    .btn-opt { flex: 1; min-width: 45px; background: var(--bg); color: var(--muted); border: 1px solid var(--border); padding: 7px 4px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer; text-align: center; transition: 0.15s; }
+    .btn-opt:hover { border-color: #4b5563; color: var(--text); }
+    .btn-opt.active { background: rgba(245, 158, 11, 0.15); border-color: var(--accent); color: var(--accent); }
+    
+    .ench-0.active { border-color: #9ca3af; color: #f3f4f6; background: rgba(156, 163, 175, 0.15); }
+    .ench-1.active { border-color: #10b981; color: #10b981; background: rgba(16, 185, 129, 0.15); }
+    .ench-2.active { border-color: #3b82f6; color: #3b82f6; background: rgba(59, 130, 246, 0.15); }
+    .ench-3.active { border-color: #a855f7; color: #a855f7; background: rgba(168, 85, 247, 0.15); }
+    .ench-4.active { border-color: #f59e0b; color: #f59e0b; background: rgba(245, 158, 11, 0.15); }
+
+    .bonus-banner { background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 8px; padding: 8px 12px; font-size: 12px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 6px; }
+    .bonus-banner strong { color: var(--accent); }
+
+    .recipe-box { display: flex; align-items: center; justify-content: space-around; flex-wrap: wrap; gap: 8px; padding: 4px 0; }
+    .item-card { display: flex; flex-direction: column; align-items: center; text-align: center; width: 110px; }
+    .item-icon-wrap { position: relative; width: 58px; height: 58px; border-radius: 9px; background: var(--bg); border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; margin-bottom: 5px; }
+    .item-icon-wrap img { width: 50px; height: 50px; object-fit: contain; }
+    .item-qty { position: absolute; bottom: -5px; right: -5px; background: var(--accent); color: #000; font-weight: 800; font-size: 10px; padding: 1px 5px; border-radius: 5px; }
+    .item-name { font-size: 11px; color: var(--text); font-weight: 600; line-height: 1.2; }
+    .arrow { font-size: 18px; color: var(--muted); font-weight: bold; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 500px) { .grid-2 { grid-template-columns: 1fr; } }
+    .toggle-group label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    .toggle-row { display: flex; gap: 4px; }
+    .tgl-btn { flex: 1; background: var(--bg); color: var(--muted); border: 1px solid var(--border); padding: 6px 4px; border-radius: 6px; font-size: 11px; cursor: pointer; font-weight: 600; transition: 0.15s; }
+    .tgl-btn.active { background: var(--accent); color: #000; border-color: var(--accent); }
+
+    .p2p-box { display: none; align-items: center; gap: 6px; margin-top: 5px; background: var(--bg); padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .p2p-box span { font-size: 10px; color: var(--muted); white-space: nowrap; }
+    .p2p-box input { width: 55px !important; padding: 3px 5px !important; font-size: 11px !important; text-align: center; }
+
+    .price-row { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 8px; align-items: center; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .price-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    @media (max-width: 500px) { .price-row { grid-template-columns: 1fr; } }
+    .price-label { font-size: 12px; font-weight: 600; }
+    .price-age { font-size: 10px; color: var(--muted); display: block; margin-top: 1px; }
+    input[type="text"], input[type="number"], select.city-select { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 7px 9px; border-radius: 7px; font-size: 12px; font-weight: 600; }
+    input[type="text"]:focus, input[type="number"]:focus, select.city-select:focus { outline: none; border-color: var(--accent); }
+    .sync-btn { background: var(--blue); color: #fff; border: none; padding: 4px 9px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .sync-btn:hover { opacity: 0.9; }
+    .hint-text { font-size: 10px; color: var(--accent); margin-top: 3px; display: block; }
+
+    .results-card { background: linear-gradient(145deg, #1b1b22, #141418); border: 1px solid var(--accent); border-radius: 12px; padding: 14px; }
+    .res-line { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px; color: var(--muted); }
+    .res-line span:last-child { color: var(--text); font-weight: 600; }
+    .profit-box { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .profit-label { font-size: 12px; color: var(--muted); }
+    .profit-val { font-size: 20px; font-weight: 800; color: var(--green); }
+    .profit-val.loss { color: var(--red); }
+    .copy-btn { background: var(--accent); color: #000; border: none; padding: 7px 12px; border-radius: 7px; font-weight: 700; font-size: 12px; cursor: pointer; }
+    .copy-btn:hover { background: var(--accent-hover); }
+    .credits { text-align: center; margin-top: 12px; font-size: 11px; color: var(--muted); }
+    /* Page shell: navbar, ads, calculator */
+  body { display: block; padding: 0; }
+  .topnav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 10px; background: #1f1f23; border-bottom: 1px solid #2e2e34; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .topnav a { padding: 9px 14px; border-radius: 8px; color: #a1a1aa; text-decoration: none; font-size: 13px; font-weight: bold; text-align: center; border: 1px solid #2e2e34; }
+  .topnav a:hover { color: #f4f4f5; border-color: #f59e0b; }
+  .topnav a[aria-current="page"] { background: #f59e0b; border-color: #f59e0b; color: #141417; }
+  @media (max-width: 600px) { .topnav { display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px; } .topnav a { padding: 8px 2px; font-size: 11.5px; } }
+  .stage { display: flex; justify-content: center; align-items: flex-start; gap: 24px; padding: 12px 15px; }
+  .stage > .container { min-width: 0; margin: 0; }
+  .side { display: none; position: sticky; top: 16px; width: 160px; flex: none; }
+  .banners { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 6px 0 24px; }
+  .top-ads { display: flex; justify-content: center; padding-top: 12px; }
+  .ad-slot { display: flex; justify-content: center; max-width: 100%; overflow: hidden; }
+  .ad-slot iframe { border: 0; display: block; }
+  .pc-only { display: none; }
+  @media (min-width: 768px) { .pc-only { display: flex; } .mobile-only { display: none; } }
+  @media (min-width: 1340px) { .side { display: block; } }
+  #adWall { position: fixed; inset: 0; z-index: 999999; background: rgba(10,10,12,0.96); display: none; align-items: center; justify-content: center; padding: 20px; }
+  #adWall.show { display: flex; }
+  #adWall div { background: #1f1f23; border: 1px solid #f59e0b; border-radius: 14px; padding: 26px; max-width: 380px; text-align: center; line-height: 1.6; }
+  .journal-note { font-size: 11px; color: #facc15; margin-top: 8px; }
+  .shop { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin-top: 10px; }
+  .shop div { border: 1px solid var(--accent); border-radius: 8px; padding: 8px; text-align: center; font-size: 11px; }
+  .shop img { width: 48px; height: 48px; } .shop b { display: block; font-size: 20px; } .shop small { display: block; color: var(--muted); }
+  .mini-btn { background: transparent; border: 1px solid var(--border); color: var(--muted); border-radius: 6px; padding: 5px 10px; font-size: 11.5px; cursor: pointer; }
+  .mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .credits .mini-btn { margin-left: 8px; }
+  .header { flex-wrap: wrap; gap: 8px; }
+  .field { width: 100%; box-sizing: border-box; background: var(--bg, #121214); color: inherit; border: 1px solid var(--border); border-radius: 8px; padding: 9px 10px; font: inherit; margin-bottom: 8px; }
+  .lbl { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  .item-head { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+  .item-head img { width: 64px; height: 64px; }
+  .warn { color: #facc15; font-size: 12px; margin-top: 8px; }
+  #liquidity { font-size: 16px; font-weight: 700; }
+  .bar { --gold:#f59e0b; --card:#23252a; --line:#2f323a; --bg:#121316; --text:#e8e9ec; }
+  .bar button, .bar input { font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 7px; padding: 8px 10px; cursor: pointer; }
+  .bar input { width: 100%; min-width: 0; box-sizing: border-box; cursor: text; }
+  .pop img { object-fit: contain; }
+.bar{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#catBtn{background:linear-gradient(#e2c08d,#b98d57);color:#2b1d0e;border-color:#8a6437;font-weight:700;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pop{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:20;background:var(--card);border:1px solid #b98d57;border-radius:8px;box-shadow:0 12px 28px #000a}
+.pop{display:none}.pop.open{display:block}#menu.open{display:grid}.pop button{display:flex;align-items:center;gap:6px;width:100%;text-align:left;border:0;border-radius:0;padding:7px 8px;font-size:12px}
+.pop button.sel,.pop button:hover{background:var(--gold);color:var(--bg)}.pop img{width:30px;height:30px}
+#menu{grid-template-columns:1fr 1fr 1.6fr}#menu div{max-height:340px;overflow-y:auto;border-right:1px solid var(--line)}
+#found{max-height:340px;overflow-y:auto}
+@media(max-width:600px){.bar,#menu{grid-template-columns:1fr}#menu div{max-height:170px;border-bottom:2px solid #b98d57}}
+#jtier{animation:fade .2s}.opt:has(#jtier){animation:fade .2s}@keyframes fade{from{opacity:0;transform:translateY(-4px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+  .main-grid > * { min-width: 0; }
+  @media (max-width: 400px) { .qt { font-size: 10.5px !important; } .qt th, .qt td { padding: 4px 1px !important; } }
+  .qt { width: 100%; border-collapse: collapse; font-size: 12px; white-space: nowrap; }
+  .qt th, .qt td { padding: 5px 4px; border-bottom: 1px solid var(--border); text-align: right; }
+  .qt th:first-child, .qt td:first-child { text-align: left; }
+  .qt tbody tr { cursor: pointer; } .qt tr.on { background: rgba(245,158,11,.15); }
+</style>
+</head>
+<body>
+
+<div id="app">
+<nav class="topnav" aria-label="Albion tools">
+  <a href="./">Bulk Trade &amp; Loot</a>
+  <a href="refining.html">Refining</a>
+  <a href="crafting.html">Crafting</a>
+  <a href="black-market.html" aria-current="page">Black Market</a>
+  <a href="farming.html">Island Farming</a>
+  <a href="fame.html">Fame &amp; Spec</a>
+</nav>
+
+<div class="top-ads">
+  <div class="ad-slot pc-only" data-key="d4f632f97da259185c339f909c1c4c8a" data-w="728" data-h="90" data-media="(min-width: 768px)" style="width:728px;height:90px"></div>
+  <div class="ad-slot mobile-only" data-key="b19e73e042942a19e51582d86ad1ee7b" data-w="320" data-h="50" data-media="(max-width: 767.98px)" style="width:320px;height:50px"></div>
+</div>
+<div class="stage">
+<aside class="side"><div class="ad-slot " data-key="0b38a767d179134f33b1b8643d402f2e" data-w="160" data-h="600" data-media="(min-width: 1340px)" style="width:160px;height:600px"></div></aside>
+  <!-- Main Calculator Container -->
+  <div class="container">
+  <div class="header">
+    <h1>🏴 Albion Black Market Flipper</h1>
+    <button type="button" class="mini-btn" id="resetBtn">↺ Reset Settings</button>
+    <select id="server" class="server-select" aria-label="Server"><option value="europe">Server: EU</option><option value="west">Server: Americas</option><option value="east">Server: Asia</option></select>
+  </div>
+  <div class="main-grid">
+    <div>
+      <div class="section">
+        <div class="section-title">1. Select Item, Tier &amp; Enchantment</div>
+        <div class="bar"><button id="catBtn" aria-haspopup="true" aria-expanded="false">Category ▼</button>
+<input id="q" type="search" placeholder="🔍 Quick Search..." autocomplete="off" aria-label="Quick search items">
+<div id="menu" class="pop"><div id="m0"></div><div id="m1"></div><div id="m2"></div></div>
+<div id="found" class="pop"></div></div>
+        <div style="height:10px"></div>
+        <div class="btn-group" id="tierGroup"></div>
+        <div class="btn-group" id="enchGroup" style="margin-bottom:0"></div>
+      </div>
+      <div class="section">
+        <div class="section-title">2. Market Settings</div>
+        <label class="lbl" for="city">Purchase City</label>
+        <select id="city" class="field"><option>Bridgewatch</option><option>Fort Sterling</option><option>Lymhurst</option><option selected>Martlock</option><option>Thetford</option></select>
+        <label class="lbl" for="quality">Quality</label>
+        <select id="quality" class="field"><option value="1">1: Normal</option><option value="2">2: Good</option><option value="3">3: Outstanding</option><option value="4">4: Excellent</option><option value="5">5: Masterpiece</option></select>
+        <label class="lbl" for="premium">Premium Status</label>
+        <select id="premium" class="field"><option value="1">Premium (4% tax)</option><option value="0">Non-Premium (8% tax)</option></select>
+        <label class="lbl" for="setup">Setup Fee</label>
+        <select id="setup" class="field"><option value="1">Include 2.5% setup fee</option><option value="0">Instant sale to buy order (no setup fee)</option></select>
+      </div>
+    </div>
+    <div>
+      <div class="section">
+        <div class="section-title">3. Prices (auto-filled, editable)</div>
+        <div class="item-head"><img id="icon" alt=""><b id="itemName"></b></div>
+        <label class="lbl" for="buy">Buy price in royal city (cheapest sell order) <span id="buyAge"></span></label>
+        <input id="buy" class="field" type="number" min="0">
+        <label class="lbl" for="sell">Black Market price (best order you can fill) <span id="sellAge"></span></label>
+        <input id="sell" class="field" type="number" min="0">
+        <button type="button" class="sync-btn" id="sync">🔄 Sync Live Prices</button>
+        <div class="price-age" id="status" role="status"></div>
+      </div>
+      <div class="section">
+        <div class="section-title">4. Daily Volume (Black Market, last 7 days)</div>
+        <div id="liquidity">…</div>
+        <div class="price-age">🟢 20 or more a day · 🟡 5 to 20 · 🔴 under 5. Based on player-collected data, so real volume may differ.</div>
+      </div>
+      <div class="section">
+        <div class="section-title">All 5 Qualities (tap a row to select)</div>
+        <div style="overflow-x:auto"><table class="qt"><thead><tr><th>Quality</th><th>Buy</th><th>BM order</th><th>Sold/day</th><th>Net</th></tr></thead><tbody id="qrows"></tbody></table></div>
+        <div id="share3" class="price-age" style="font-weight:700"></div>
+        <div class="price-age">💰 best net profit now · 📈 most sold in the last 7 days. A higher quality can fill a lower-quality order, so “BM order” is the best one each quality can fill.</div>
+      </div>
+      <div class="results-card">
+        <div class="res-line"><span>Buy Cost:</span><span id="cost"></span></div>
+        <div class="res-line"><span>Market Tax:</span><span id="tax"></span></div>
+        <div class="res-line"><span>Setup Fee:</span><span id="fee"></span></div>
+        <div class="profit-box">
+          <div><div class="profit-label">NET PROFIT PER ITEM</div><div class="profit-val" id="net"></div><div class="profit-label" id="margin"></div></div>
+          <button type="button" class="copy-btn" id="copy">📋 Copy Profit</button>
+        </div>
+        <div class="warn" id="warn"></div>
+      </div>
+    </div>
+  </div>
+  <div class="price-age">The Black Market is in Caerleon, so plan your transport route and its risk.</div>
+  <div class="credits">Made by Harb11 <button type="button" class="mini-btn" id="shareBtn">🔗 Share Tool</button></div>
+</div>
+<aside class="side"><div class="ad-slot " data-key="7b0d60edc437c007793b96d164c8ea00" data-w="160" data-h="300" data-media="(min-width: 1340px)" style="width:160px;height:300px"></div></aside>
+</div>
+<div class="banners">
+  <div class="ad-slot pc-only" data-key="39c078e2312d364e84224fc845286f9d" data-w="468" data-h="60" data-media="(min-width: 768px)" style="width:468px;height:60px"></div>
+  <div class="ad-slot " data-key="b55bd51f00e52a051276033a131c4af0" data-w="300" data-h="250" data-media="all" style="width:300px;height:250px"></div>
+</div>
+</div>
+
+<div id="adWall" role="alertdialog" aria-modal="true" aria-labelledby="wallTitle">
+  <div>
+    <h2 id="wallTitle">Ad blocker detected</h2>
+    <p>This tool is free and supported by ads. Please disable your ad blocker for this site, then refresh the page.</p>
+    <button class="sync-btn" onclick="location.reload()">Refresh Page</button>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const B="METALBAR",P="PLANKS",L="LEATHER",C="CLOTH";
+const RES={METALBAR:"Metal Bar",PLANKS:"Planks",LEATHER:"Leather",CLOTH:"Cloth"};
+const data={Weapons:{},Armor:{},"Off-Hands":{},"Bags & Capes":{},"Gathering Gear":{}};
+const parse=r=>r.split(",").map(x=>[{B,P,L,C}[x.slice(-1)],parseInt(x)]);
+// item: [name, id, {material:qty}, hasArtifact]
+function add(cat,sub,city,journal,list){data[cat][sub]={city,journal,items:list.split(";").map(s=>{const [n,id,r,a]=s.split("|");return{n,id,a:!!a,r:parse(r)}})}}
+const W="Weapons",A="Armor",O="Off-Hands",X="Bags & Capes",S="WARRIOR",H="HUNTER",M="MAGE",T="TOOLMAKER";
+add(W,"Axes","Martlock",S,"Battleaxe|MAIN_AXE|16B,8P;Greataxe|2H_AXE|20B,12P;Halberd|2H_HALBERD|20P,12B;Carrioncaller|2H_HALBERD_MORGANA|20P,12B|1;Realmbreaker|2H_AXE_AVALON|20B,12P|1");
+add(W,"Bows","Lymhurst",H,"Bow|2H_BOW|32P;Warbow|2H_WARBOW|32P;Longbow|2H_LONGBOW|32P;Wailing Bow|2H_BOW_HELL|32P|1");
+add(W,"Crossbows","Bridgewatch",S,"Crossbow|2H_CROSSBOW|20P,12B;Heavy Crossbow|2H_CROSSBOWLARGE|20P,12B;Light Crossbow|MAIN_1HCROSSBOW|16P,8B");
+add(W,"Daggers","Bridgewatch",H,"Dagger|MAIN_DAGGER|12B,12L;Dagger Pair|2H_DAGGERPAIR|16B,16L;Claws|2H_CLAWPAIR|12B,20L;Bloodletter|MAIN_RAPIER_MORGANA|12B,12L|1");
+add(W,"Hammers","Fort Sterling",S,"Hammer|MAIN_HAMMER|24B;Polehammer|2H_POLEHAMMER|20B,12C;Great Hammer|2H_HAMMER|20B,12C");
+add(W,"War Gloves","Caerleon",S,"Brawler Gloves|2H_KNUCKLES_SET1|12B,20L;Battle Bracers|2H_KNUCKLES_SET2|12B,20L;Spiked Gauntlets|2H_KNUCKLES_SET3|12B,20L");
+add(W,"Maces","Thetford",S,"Mace|MAIN_MACE|16B,8C;Heavy Mace|2H_MACE|20B,12C;Morning Star|2H_FLAIL|20B,12C;Camlann Mace|2H_MACE_MORGANA|20B,12C|1");
+add(W,"Quarterstaffs","Martlock",H,"Quarterstaff|2H_QUARTERSTAFF|12B,20L;Iron-clad Staff|2H_IRONCLADEDSTAFF|12B,20L;Double Bladed Staff|2H_DOUBLEBLADEDSTAFF|12B,20L");
+add(W,"Spears","Fort Sterling",H,"Spear|MAIN_SPEAR|16P,8B;Pike|2H_SPEAR|20P,12B;Glaive|2H_GLAIVE|12P,20B");
+add(W,"Swords","Lymhurst",S,"Broadsword|MAIN_SWORD|16B,8L;Claymore|2H_CLAYMORE|20B,12L;Dual Swords|2H_DUALSWORD|20B,12L;Clarent Blade|MAIN_SCIMITAR_MORGANA|16B,8L|1");
+const staff=(sub,city,j,k,m,n)=>add(W,sub,city,j,`${n[0]}|MAIN_${k}STAFF|16P,8${m};${n[1]}|2H_${k}STAFF|20P,12${m};${n[2]}|2H_${n[3]}|20P,12${m}`);
+staff("Arcane","Lymhurst",M,"ARCANE","B",["Arcane Staff","Great Arcane Staff","Enigmatic Staff","ENIGMATICSTAFF"]);
+staff("Cursed","Bridgewatch",M,"CURSED","B",["Cursed Staff","Great Cursed Staff","Demonic Staff","DEMONICSTAFF"]);
+staff("Fire","Thetford",M,"FIRE","B",["Fire Staff","Great Fire Staff","Infernal Staff","INFERNOSTAFF"]);
+staff("Frost","Martlock",M,"FROST","B",["Frost Staff","Great Frost Staff","Glacial Staff","GLACIALSTAFF"]);
+staff("Holy","Fort Sterling",M,"HOLY","C",["Holy Staff","Great Holy Staff","Divine Staff","DIVINESTAFF"]);
+staff("Nature","Thetford",H,"NATURE","C",["Nature Staff","Great Nature Staff","Wild Staff","WILDSTAFF"]);
+add(W,"Shapeshifter","Caerleon",H,"Prowling Staff|2H_SHAPESHIFTER_SET1|20P,12L;Rootbound Staff|2H_SHAPESHIFTER_SET2|20P,12L;Primal Staff|2H_SHAPESHIFTER_SET3|20P,12L");
+[["Plate",S,"B","PLATE",["Soldier","Knight","Guardian"],["Fort Sterling","Bridgewatch","Martlock"]],["Leather",H,"L","LEATHER",["Mercenary","Hunter","Assassin"],["Lymhurst","Thetford","Lymhurst"]],["Cloth",M,"C","CLOTH",["Scholar","Cleric","Mage"],["Thetford","Fort Sterling","Bridgewatch"]]].forEach(([n,j,m,k,names,cities])=>[["Helmets","HEAD",8,"Helmet"],["Armors","ARMOR",16,"Armor"],["Boots","SHOES",8,"Boots"]].forEach(([s,id,q,w],i)=>add(A,n+" "+s,cities[i],j,names.map((x,v)=>`${x} ${w}|${id}_${k}_SET${v+1}|${q}${m}`).join(";"))));
+add(O,"Shields","Martlock",S,"Shield|OFF_SHIELD|4P,4B");add(O,"Tomes","Martlock",M,"Tome of Spells|OFF_BOOK|4C,4L");add(O,"Torches","Martlock",H,"Torch|OFF_TORCH|4P,4C");
+add(X,"Bags","Brecilien",T,"Bag|BAG|8C,8L");add(X,"Capes","Brecilien",T,"Cape|CAPE|4C,4L");
+
+function arts(sub,one,two,str){const g=data.Weapons[sub];str.split(";").forEach(x=>{const [n,id]=x.split(":");g.items.push({n,id,a:true,r:parse(id.startsWith("MAIN_")?one:two)})})}
+[["Axes","16B,8P","20B,12P","Infernal Scythe:2H_SCYTHE_HELL;Bear Paws:2H_DUALAXE_KEEPER;Crystal Reaper:2H_SCYTHE_CRYSTAL"],
+["Bows","32P","32P","Whispering Bow:2H_LONGBOW_UNDEAD;Bow of Badon:2H_BOW_KEEPER;Mistpiercer:2H_BOW_AVALON;Skystrider Bow:2H_BOW_CRYSTAL"],
+["Crossbows","16P,8B","20P,12B","Weeping Repeater:2H_REPEATINGCROSSBOW_UNDEAD;Boltcasters:2H_DUALCROSSBOW_HELL;Siegebow:2H_CROSSBOWLARGE_MORGANA;Energy Shaper:2H_CROSSBOW_CANNON_AVALON;Arclight Blasters:2H_DUALCROSSBOW_CRYSTAL"],
+["Daggers","12B,12L","16B,16L","Demonfang:MAIN_DAGGER_HELL;Black Hands:2H_IRONGAUNTLETS_HELL;Deathgivers:2H_DUALSICKLE_UNDEAD;Bridled Fury:2H_DAGGER_KATAR_AVALON;Twin Slayers:2H_DAGGERPAIR_CRYSTAL"],
+["Hammers","24B","20B,12C","Tombhammer:2H_HAMMER_UNDEAD;Forge Hammers:2H_DUALHAMMER_HELL;Grovekeeper:2H_RAM_KEEPER;Hand of Justice:2H_HAMMER_AVALON;Truebolt Hammer:2H_HAMMER_CRYSTAL"],
+["War Gloves","12B,20L","12B,20L","Ursine Maulers:2H_KNUCKLES_KEEPER;Hellfire Hands:2H_KNUCKLES_HELL;Ravenstrike Cestus:2H_KNUCKLES_MORGANA;Fists of Avalon:2H_KNUCKLES_AVALON;Forcepulse Bracers:2H_KNUCKLES_CRYSTAL"],
+["Maces","16B,8C","20B,12C","Bedrock Mace:MAIN_ROCKMACE_KEEPER;Incubus Mace:MAIN_MACE_HELL;Oathkeepers:2H_DUALMACE_AVALON;Dreadstorm Monarch:MAIN_MACE_CRYSTAL"],
+["Quarterstaffs","12B,20L","12B,20L","Black Monk Stave:2H_COMBATSTAFF_MORGANA;Soulscythe:2H_TWINSCYTHE_HELL;Staff of Balance:2H_ROCKSTAFF_KEEPER;Grailseeker:2H_QUARTERSTAFF_AVALON;Phantom Twinblade:2H_DOUBLEBLADEDSTAFF_CRYSTAL"],
+["Spears","16P,8B","20P,12B","Heron Spear:MAIN_SPEAR_KEEPER;Spirithunter:2H_HARPOON_HELL;Trinity Spear:2H_TRIDENT_UNDEAD;Daybreaker:MAIN_SPEAR_LANCE_AVALON;Rift Glaive:2H_GLAIVE_CRYSTAL"],
+["Swords","16B,8L","20B,12L","Carving Sword:2H_CLEAVER_HELL;Galatine Pair:2H_DUALSCIMITAR_UNDEAD;Kingmaker:2H_CLAYMORE_AVALON;Infinity Blade:MAIN_SWORD_CRYSTAL"],
+["Arcane","16P,8B","20P,12B","Witchwork Staff:MAIN_ARCANESTAFF_UNDEAD;Occult Staff:2H_ARCANESTAFF_HELL;Malevolent Locus:2H_ENIGMATICORB_MORGANA;Evensong:2H_ARCANE_RINGPAIR_AVALON;Astral Staff:2H_ARCANESTAFF_CRYSTAL"],
+["Cursed","16P,8B","20P,12B","Lifecurse Staff:MAIN_CURSEDSTAFF_UNDEAD;Cursed Skull:2H_SKULLORB_HELL;Damnation Staff:2H_CURSEDSTAFF_MORGANA;Shadowcaller:MAIN_CURSEDSTAFF_AVALON;Rotcaller Staff:MAIN_CURSEDSTAFF_CRYSTAL"],
+["Fire","16P,8B","20P,12B","Wildfire Staff:MAIN_FIRESTAFF_KEEPER;Brimstone Staff:2H_FIRESTAFF_HELL;Blazing Staff:2H_INFERNOSTAFF_MORGANA;Dawnsong:2H_FIRE_RINGPAIR_AVALON;Flamewalker Staff:MAIN_FIRESTAFF_CRYSTAL"],
+["Frost","16P,8B","20P,12B","Hoarfrost Staff:MAIN_FROSTSTAFF_KEEPER;Icicle Staff:2H_ICEGAUNTLETS_HELL;Permafrost Prism:2H_ICECRYSTAL_UNDEAD;Chillhowl:MAIN_FROSTSTAFF_AVALON;Arctic Staff:2H_FROSTSTAFF_CRYSTAL"],
+["Holy","16P,8C","20P,12C","Lifetouch Staff:MAIN_HOLYSTAFF_MORGANA;Fallen Staff:2H_HOLYSTAFF_HELL;Redemption Staff:2H_HOLYSTAFF_UNDEAD;Hallowfall:MAIN_HOLYSTAFF_AVALON;Exalted Staff:2H_HOLYSTAFF_CRYSTAL"],
+["Nature","16P,8C","20P,12C","Druidic Staff:MAIN_NATURESTAFF_KEEPER;Blight Staff:2H_NATURESTAFF_HELL;Rampant Staff:2H_NATURESTAFF_KEEPER;Ironroot Staff:MAIN_NATURESTAFF_AVALON;Forgebark Staff:MAIN_NATURESTAFF_CRYSTAL"],
+["Shapeshifter","20P,12L","20P,12L","Earthrune Staff:2H_SHAPESHIFTER_KEEPER;Hellspawn Staff:2H_SHAPESHIFTER_HELL;Bloodmoon Staff:2H_SHAPESHIFTER_MORGANA;Lightcaller:2H_SHAPESHIFTER_AVALON;Stillgaze Staff:2H_SHAPESHIFTER_CRYSTAL"]].forEach(x=>arts(...x));
+data.Weapons.Spears.items.find(i=>i.id==="2H_GLAIVE_CRYSTAL").r=parse("12P,20B");
+[["Plate","UNDEAD:Graveguard,HELL:Demon,KEEPER:Judicator,AVALON:Knight of Avalon,FEY:Duskweaver"],["Leather","MORGANA:Stalker,HELL:Hellion,UNDEAD:Specter,AVALON:Tenacity,FEY:Mistwalker"],["Cloth","KEEPER:Druid,HELL:Fiend,MORGANA:Cultist,AVALON:Purity,FEY:Feyscale"]].forEach(([k,list])=>[["Helmets","HEAD",8,"Helmet",2],["Armors","ARMOR",16,"Armor",4],["Boots","SHOES",8,"Boots",2]].forEach(([sub,slot,q,w,sig])=>{
+ const g=data.Armor[k+" "+sub],K=k.toUpperCase(),m=k[0]==="P"?"B":k[0];
+ list.split(",").forEach(x=>{const [f,n]=x.split(":");g.items.push({n:`${n} ${w}`,id:`${slot}_${K}_${f}`,a:true,r:parse(q+m)})});
+ [1,2,3].forEach(v=>g.items.push({n:`Royal ${w} (from ${g.items[v-1].n})`,id:`${slot}_${K}_ROYAL`,royal:{base:`${slot}_${K}_SET${v}`,sig},r:parse(q+m)}));
+}));
+function off(sub,str){const g=data["Off-Hands"][sub];str.split(";").forEach(x=>{const [n,id]=x.split(":");g.items.push({n,id:"OFF_"+id,a:true,r:g.items[0].r})})}
+off("Shields","Sarcophagus:TOWERSHIELD_UNDEAD;Caitiff Shield:SHIELD_HELL;Facebreaker:SPIKEDSHIELD_MORGANA;Astral Aegis:SHIELD_AVALON;Unbreakable Ward:SHIELD_CRYSTAL");
+off("Tomes","Eye of Secrets:ORB_MORGANA;Muisak:DEMONSKULL_HELL;Taproot:TOTEM_KEEPER;Celestial Censer:CENSER_AVALON;Timelocked Grimoire:TOME_CRYSTAL");
+off("Torches","Mistcaller:HORN_KEEPER;Leering Cane:JESTERCANE_HELL;Cryptcandle:LAMP_UNDEAD;Sacred Scepter:TALISMAN_AVALON;Blueflame Torch:TORCH_CRYSTAL");
+[["Harvester","FIBER","C"],["Skinner","HIDE","L"],["Miner","ORE","L"],["Quarrier","ROCK","L"],["Lumberjack","WOOD","L"],["Fisherman","FISH","C"]].forEach(([n,k,m])=>add("Gathering Gear",n+" Set","Caerleon",T,`${n} Cap|HEAD_GATHERER_${k}|8${m};${n} Garb|ARMOR_GATHERER_${k}|16${m};${n} Workboots|SHOES_GATHERER_${k}|8${m};${n} Backpack|BACKPACK_GATHERER_${k}|4C,4L`));
+const G="Gathering Gear",pick=(o,list)=>Object.fromEntries(list.map(([n,k])=>[n,o[k]]));
+const armor=slot=>pick(data.Armor,["Cloth","Leather","Plate"].map(k=>[k+" "+(slot==="Boots"?"Shoes":slot==="Armors"?"Armor":"Helmet"),k+" "+slot]));
+const gather={};
+[["Skinner","Skinner","KNIFE","Skinning Knife"],["Miner","Miner","PICK","Pickaxe"],["Lumberjack","Lumberjack","AXE","Lumber Axe"],["Harvester","Harvester","SICKLE","Sickle"],["Quarrier","Quarrier","HAMMER","Stone Hammer"],["Fisher","Fisherman","FISHINGROD","Fishing Rod"]].forEach(([n,old,id,tool])=>{const g=data[G][old+" Set"];g.items.push({n:tool,id:"2H_TOOL_"+id,r:parse("6B,2P")});gather[n]=g});
+const capes=data["Bags & Capes"].Capes;
+const faction={city:"Brecilien",journal:T,items:[["Bridgewatch","STEPPE"],["Fort Sterling","MOUNTAIN"],["Lymhurst","FOREST"],["Martlock","HIGHLAND"],["Thetford","SWAMP"],["Caerleon","CAERLEON"]].map(([n,h])=>{const k=n.replace(" ","").toUpperCase();return{n:n+" Cape",id:"CAPEITEM_FW_"+k,cape:{k,h,n},r:parse("4C,4L")}})};
+const tree={Weapons:pick(data.Weapons,[["Bow","Bows"],["Crossbow","Crossbows"],["Axe","Axes"],["Dagger","Daggers"],["Hammer","Hammers"],["War Gloves","War Gloves"],["Mace","Maces"],["Quarterstaff","Quarterstaffs"],["Spear","Spears"],["Sword","Swords"],...["Arcane","Cursed","Fire","Frost","Holy","Nature","Shapeshifter"].map(x=>[x+" Staff",x])]),
+"Chest Armor":armor("Armors"),"Head Armor":armor("Helmets"),"Foot Armor":armor("Boots"),
+"Off-Hands":pick(data["Off-Hands"],[["Shield","Shields"],["Torch","Torches"],["Tome","Tomes"]]),
+"Capes & Bags":{Bags:data["Bags & Capes"].Bags,"Standard Capes":capes,"Faction Capes":faction},
+"Gathering Equipment":gather};
+Object.keys(data).forEach(k=>delete data[k]);Object.assign(data,tree);
+// Capes: cape + crest + (city heart, or a manually priced extra material)
+[["Brecilien","FW_BRECILIEN"],["Morgana","MORGANA"],["Keeper","KEEPER"],["Heretic","HERETIC"],["Undead","UNDEAD"],["Demon","DEMON"],["Avalonian","AVALON"]].forEach(([n,k])=>data["Capes & Bags"]["Faction Capes"].items.push({n:n+" Cape",id:"CAPEITEM_"+k,cape:{k,n},r:parse("4C,4L")}));
+data["Capes & Bags"].Bags.items.push({n:"Satchel of Insight",id:"BAG_INSIGHT",a:true,r:parse("8C,8L")});
+const geq=data["Gathering Equipment"];geq.Fisherman=geq.Fisher;delete geq.Fisher;
+Object.values(geq).forEach(g=>{const tool=g.items.find(i=>i.id.startsWith("2H_TOOL_"));g.items.push({n:"Avalonian "+tool.n,id:tool.id+"_AVALON",a:true,r:tool.r})});
+// Derived T4.0 values (formula estimates, scaled by tier and enchantment later)
+Object.values(data).forEach(c=>Object.values(c).forEach(g=>g.items.forEach(i=>{const res=i.r.reduce((a,r)=>a+r[1],0);i.baseFame=res*22.5;i.focus100=res*54/16;i.nutrition=res*16*.1125})));
+
+const fmt=n=>Math.round(n).toLocaleString("en-US");
+const img=(id,alt)=>`<img src="https://render.albiononline.com/v1/item/${id}.png" alt="${alt}" title="${alt}" onerror="iconFallback(this)">`;
+const BLANK="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect x="4" y="4" width="32" height="32" rx="6" fill="#2f323a"/><text x="20" y="26" font-size="16" text-anchor="middle" fill="#959aa5">?</text></svg>');
+function iconFallback(el){
+  const base=el.src.split("/item/")[1]?.replace(".png","").replace(/^T\d_/,"").replace(/(_LEVEL\d)?(@|%40)\d$/,"");
+  const t4=`https://render.albiononline.com/v1/item/T4_${base}.png`;
+  if(base&&!el.dataset.tried&&el.src!==t4){el.dataset.tried=1;el.src=t4}else{el.onerror=null;el.src=BLANK}
+}
+const PREFS='harb11.blackmarket.prefs', SHARED='harb11.shared';
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}};
+// Equipment only, one entry per item id (the Royal pieces share one)
+delete data["Gathering Equipment"];
+const ITEMS=[];
+Object.values(data).forEach(cat=>Object.values(cat).forEach(g=>{const seen=new Set();g.items=g.items.filter(x=>!seen.has(x.id)&&seen.add(x.id));
+  g.items.forEach(x=>{x.n=x.n.replace(/ \(from .*\)/,"");ITEMS.push(x)})}));
+const nameOf=id=>ITEMS.find(x=>x.id===id).n;
+function locate(id){for(const c in data)for(const sub in data[c])if(data[c][sub].items.some(x=>x.id===id))return[c,sub]}
+const QN=['','Normal','Good','Outstanding','Excellent','Masterpiece'];
+let live={buy:[],order:[]},vol=null;
+const DEF={quality:'1',item:'MAIN_SWORD',tier:4,ench:0,city:'Martlock',setup:'1',server:'europe',premium:'1'};
+let tier,ench,current,seq=0,timer;
+
+function buttons(el,values,active,label,pick){
+  el.innerHTML='';
+  values.forEach(v=>{const b=document.createElement('button');b.type='button';b.className='btn-opt'+(v===active?' active':'')+(el.id==='enchGroup'?' ench-'+v:'');b.textContent=label(v);b.onclick=()=>pick(v);el.appendChild(b)});
+}
+function drawButtons(){
+  buttons($('tierGroup'),[4,5,6,7,8],tier,v=>'T'+v,v=>{tier=v;drawButtons();refresh()});
+  buttons($('enchGroup'),[0,1,2,3,4],ench,v=>'.'+v,v=>{ench=v;drawButtons();refresh()});
+}
+const itemId=()=>`T${tier}_${current}${ench?'@'+ench:''}`;
+function save(){
+  try{
+    localStorage.setItem(PREFS,JSON.stringify({item:current,tier,ench,quality:$('quality').value,city:$('city').value,setup:$('setup').value}));
+    localStorage.setItem(SHARED,JSON.stringify({server:$('server').value,premium:$('premium').value==='1'}));
+  }catch(e){}
+}
+// best Black Market order an item of quality q can fill: its own quality or lower
+const bestOrder=q=>live.order.slice(1,q+1).filter(Boolean).sort((a,b)=>b.buy_price_max-a.buy_price_max)[0];
+function fillSelected(){
+  const q=+$('quality').value,b=live.buy[q],o=bestOrder(q);
+  $('buy').value=b?.sell_price_min||0;$('sell').value=o?.buy_price_max||0;
+  $('buyAge').textContent=age(b?.sell_price_min_date);
+  $('sellAge').textContent=o?`· ${QN[o.quality]} order ${age(o.buy_price_max_date)}`:'';
+  showVolume();calc();
+}
+function showVolume(){
+  if(!vol){$('liquidity').textContent='Loading…';return}
+  if(vol==='error'){$('liquidity').textContent='⚪ History could not be loaded';return}
+  const avg=vol[+$('quality').value];
+  $('liquidity').textContent=avg===undefined?'⚪ No sales history for this quality':`${avg>=20?'🟢 Fast':avg>=5?'🟡 Medium':'🔴 Slow'} · about ${avg.toFixed(1)} ${QN[+$('quality').value]} sold per day`;
+}
+function drawTable(){
+  const sel=+$('quality').value,rate=1-($('premium').value==='1'?.04:.08)-($('setup').value==='1'?.025:0);
+  const rows=[1,2,3,4,5].map(q=>{
+    // the selected row follows the boxes, so manual edits show here too
+    const buy=q===sel?+$('buy').value||0:live.buy[q]?.sell_price_min||0,sell=q===sel?+$('sell').value||0:bestOrder(q)?.buy_price_max||0;
+    return{q,buy,sell,net:buy&&sell?sell*rate-buy:null,sold:vol&&vol!=='error'?vol[q]:undefined};
+  });
+  const bestNet=rows.filter(r=>r.net>0).sort((a,b)=>b.net-a.net)[0]?.q,top=rows.filter(r=>r.sold>0).sort((a,b)=>b.sold-a.sold)[0]?.q;
+  const total=rows.reduce((a,r)=>a+(r.sold||0),0),low=rows.slice(0,3).reduce((a,r)=>a+(r.sold||0),0);
+  $('share3').textContent=total?`Normal, Good and Outstanding: ${Math.round(low/total*100)}% of this item’s recorded sales in the last 7 days.`:'';
+  $('qrows').innerHTML=rows.map(r=>`<tr data-q="${r.q}" class="${r.q===sel?'on':''}"><td>${QN[r.q]}${r.q===bestNet?' 💰':''}${r.q===top?' 📈':''}</td><td>${r.buy?fmt(r.buy):'—'}</td><td>${r.sell?fmt(r.sell):'—'}</td><td>${r.sold===undefined?'—':r.sold.toFixed(1)}</td><td class="${r.net<0?'loss':''}">${r.net===null?'—':fmt(r.net)}</td></tr>`).join('');
+}
+function calc(){
+  drawTable();
+  const buy=+$('buy').value||0,sell=+$('sell').value||0;
+  const tax=sell*($('premium').value==='1'?.04:.08),fee=$('setup').value==='1'?sell*.025:0,net=sell-tax-fee-buy;
+  $('cost').textContent=fmt(buy)+' Silver';$('tax').textContent='−'+fmt(tax)+' Silver';$('fee').textContent='−'+fmt(fee)+' Silver';
+  $('net').textContent=fmt(net)+' Silver';$('net').classList.toggle('loss',net<0);
+  $('margin').textContent='Margin: '+(buy?(net/buy*100).toFixed(1)+'%':'—');
+  $('copy').dataset.value=fmt(net);
+  $('warn').textContent=buy&&sell?'':'⚠️ A price is missing, so this profit is not reliable. Enter it manually or try another city.';
+}
+function age(date){
+  if(!date||date.startsWith('0001'))return'';
+  const h=Math.max(0,Math.round((Date.now()-new Date(date+'Z'))/36e5));
+  return`· updated ${h<48?h+'h':Math.round(h/24)+'d'} ago${h>24?' ⚠️':''}`;
+}
+function refresh(){
+  save();clearTimeout(timer);seq++;
+  $('itemName').textContent=`T${tier}.${ench} ${nameOf(current)}`;$('catBtn').textContent=`Category: ${nameOf(current)} ▼`;
+  $('icon').dataset.tried='';$('icon').onerror=()=>iconFallback($('icon'));$('icon').src=`https://render.albiononline.com/v1/item/${itemId()}.png`;
+  live={buy:[],order:[]};vol=null;$('buy').value=$('sell').value=0;$('buyAge').textContent=$('sellAge').textContent='';
+  $('status').textContent='Loading prices…';$('liquidity').textContent='Loading…';calc();
+  timer=setTimeout(sync,300);
+}
+async function sync(){
+  clearTimeout(timer);const mine=++seq,id=itemId(),city=$('city').value,base=`https://${$('server').value}.albion-online-data.com/api/v2/stats`;
+  const get=async url=>{const r=await fetch(url);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()};
+  get(`${base}/prices/${id}.json?locations=${encodeURIComponent(city)},Black%20Market&qualities=1,2,3,4,5`).then(rows=>{
+    if(mine!==seq)return;
+    live={buy:[],order:[]};
+    rows.forEach(x=>{
+      if(x.city===city&&x.sell_price_min>0)live.buy[x.quality]=x;
+      if(x.city==='Black Market'&&x.buy_price_max>0)live.order[x.quality]=x;
+    });
+    $('status').textContent='Synced at '+new Date().toLocaleTimeString('en-US');fillSelected();
+  }).catch(e=>{if(mine===seq)$('status').textContent=`Price sync failed (${e.message}). Enter prices manually or try again.`});
+  const d=new Date(Date.now()-7*864e5),since=`${d.getMonth()+1}-${d.getDate()}-${d.getFullYear()}`;
+  get(`${base}/history/${id}.json?locations=Black%20Market&qualities=1,2,3,4,5&time-scale=24&date=${since}`).then(rows=>{
+    if(mine!==seq)return;
+    vol=[];
+    rows.forEach(x=>{
+      const days=(x.data||[]).filter(p=>new Date(p.timestamp+'Z')>=d-864e5);
+      if(days.length)vol[x.quality]=days.reduce((a,p)=>a+p.item_count,0)/7;
+    });
+    showVolume();drawTable();
+  }).catch(()=>{if(mine===seq){vol='error';showVolume();drawTable()}});
+}
+function apply(p){
+  current=ITEMS.some(x=>x.id===p.item)?p.item:DEF.item;tier=p.tier;ench=p.ench;
+  ['quality','city','setup','server','premium'].forEach(k=>$(k).value=p[k]);
+  $('q').value='';closePops();drawButtons();refresh();
+}
+function start(){
+  const sh=load(SHARED),p={...DEF,...load(PREFS)};
+  if(['europe','west','east'].includes(sh.server))p.server=sh.server;
+  if(typeof sh.premium==='boolean')p.premium=sh.premium?'1':'0';
+  apply(p);
+}
+let mc,ms;
+function choose(c,sub,i){current=data[c][sub].items[i].id;closePops();$("q").value="";refresh()}
+function closePops(){$("menu").classList.remove("open");$("found").classList.remove("open");$("catBtn").setAttribute("aria-expanded","false")}
+const icon=it=>img(`T${tier}_${it.id}`,"");
+function column(el,list,active,onPick,hover){
+  el.innerHTML="";
+  list.forEach(([label,html],i)=>{const b=document.createElement("button");b.innerHTML=html;b.className=label===active?"sel":"";b.onclick=()=>onPick(label,i);
+  if(hover)b.onpointerenter=e=>{if(e.pointerType==="mouse"&&label!==active)onPick(label,i)};el.appendChild(b)});
+}
+function menu(){
+  column($("m0"),Object.keys(data).map(k=>[k,k+" ›"]),mc,k=>{mc=k;ms=Object.keys(data[k])[0];menu()},true);
+  column($("m1"),Object.keys(data[mc]).map(k=>[k,k+" ›"]),ms,k=>{ms=k;menu()},true);
+  column($("m2"),data[mc][ms].items.map(it=>[it.n,icon(it)+it.n]),nameOf(current),(_,i)=>choose(mc,ms,i));
+}
+function openMenu(){[mc,ms]=locate(current);$("found").classList.remove("open");$("menu").classList.add("open");$("catBtn").setAttribute("aria-expanded","true");menu()}
+$("catBtn").onclick=()=>{if($("menu").classList.contains("open"))closePops();else openMenu()};
+let hits=[];
+function search(){
+  const words=$("q").value.toLowerCase().split(/\s+/).filter(Boolean);
+  $("menu").classList.remove("open");$("found").classList.toggle("open",words.length>0);if(!words.length)return;
+  hits=[];
+  Object.entries(data).forEach(([c,subs])=>Object.entries(subs).forEach(([sub,g])=>g.items.forEach((it,i)=>{
+    const tags=it.id.includes("AVALON")?"avalonian":/HELL|UNDEAD|KEEPER|MORGANA|FEY/.test(it.id)?"artifact relic":"";
+    const text=`${it.n} ${sub} ${tags}`.toLowerCase();if(words.every(w=>text.includes(w)))hits.push({c,sub,i,it})})));
+  column($("found"),hits.map((h,k)=>[k,`${icon(h.it)}<span>${h.it.n}<br><small>${h.sub}</small></span>`]),null,(_,k)=>choose(hits[k].c,hits[k].sub,hits[k].i));
+  if(!hits.length)$("found").innerHTML="<p style='padding:10px'>No matching items. Try a shorter name.</p>";
+}
+$("q").oninput=search;$("q").onfocus=search;
+$("q").onkeydown=e=>{if(e.key==="Enter"&&hits.length&&$("q").value)choose(hits[0].c,hits[0].sub,hits[0].i)};
+document.addEventListener("pointerdown",e=>{if(!e.target.closest(".bar"))closePops()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closePops()});
+$('city').onchange=$('server').onchange=refresh;
+$('premium').onchange=$('setup').onchange=()=>{save();calc()};
+$('buy').oninput=$('sell').oninput=calc;
+$('quality').onchange=()=>{save();fillSelected()};
+$('qrows').onclick=e=>{const r=e.target.closest('tr');if(r){$('quality').value=r.dataset.q;save();fillSelected()}};
+$('sync').onclick=sync;
+$('resetBtn').onclick=()=>apply(DEF);
+$('copy').onclick=()=>{const b=$('copy'),v=b.dataset.value;navigator.clipboard.writeText(v).then(()=>{b.textContent='✅ Copied';setTimeout(()=>b.textContent='📋 Copy Profit',1500)},()=>prompt('Copy this:',v))};
+$('shareBtn').onclick=()=>{const b=$('shareBtn'),url=location.origin+location.pathname;navigator.clipboard.writeText(url).then(()=>{b.textContent='✅ Link Copied!';setTimeout(()=>b.textContent='🔗 Share Tool',1500)},()=>prompt('Copy this link:',url))};
+addEventListener('pageshow',e=>{if(e.persisted)start()});
+start();
+</script>
+<script>
+  // Each ad runs in its own iframe, so every atOptions stays separate.
+  // Only slots that fit the current screen are loaded, once.
+  const IS_CRAWLER = /Googlebot|Google-InspectionTool|Bingbot|Slurp|DuckDuckBot|YandexBot/i.test(navigator.userAgent);
+  function showAdWall() {
+    if (!navigator.onLine || IS_CRAWLER) return; // offline or search crawler
+    document.getElementById('adWall').classList.add('show');
+    document.getElementById('app').inert = true;
+    document.documentElement.style.overflow = 'hidden';
+    document.querySelector('#adWall button').focus();
+  }
+  window.adFailed = showAdWall; // called when an ad script cannot load
+
+  function loadAd(slot) {
+    const { key, w, h, media } = slot.dataset;
+    if (slot.firstChild || !matchMedia(media).matches) return;
+    const frame = document.createElement('iframe');
+    frame.title = 'Advertisement';
+    frame.width = w; frame.height = h;
+    frame.setAttribute('frameborder', '0');
+    frame.setAttribute('scrolling', 'no');
+    frame.srcdoc = `<body style="margin:0"><script>atOptions={'key':'${key}','format':'iframe','height':${h},'width':${w},'params':{}};<\/script>`
+      + `<script data-cfasync="false" src="https://bauval.org/22/${key}" onerror="parent.adFailed()"><\/script></body>`;
+    slot.appendChild(frame);
+  }
+  const slots = document.querySelectorAll('.ad-slot');
+  const loadAds = () => slots.forEach(loadAd);
+  ['(min-width: 768px)', '(min-width: 1340px)'].forEach(q => matchMedia(q).addEventListener('change', loadAds));
+  loadAds();
+
+  // Second check: blockers that hide ad elements instead of blocking the script
+  window.addEventListener('load', () => {
+    const bait = document.createElement('div');
+    bait.className = 'adsbox ad-banner adsbygoogle';
+    bait.style.cssText = 'position:absolute;left:-999px;width:10px;height:10px';
+    document.body.appendChild(bait);
+    setTimeout(() => {
+      const hidden = el => { const c = getComputedStyle(el); return c.display === 'none' || c.visibility === 'hidden'; };
+      const slotHidden = [...slots].some(el => matchMedia(el.dataset.media).matches && hidden(el));
+      if (hidden(bait) || slotHidden) showAdWall();
+      bait.remove();
+    }, 2000);
+  });
+</script>
+<script data-cfasync="false" src="https://bauval.org/14/f7c232f977a65376d008a1d44b59db50" onerror="adFailed()"></script>
+</body>
+</html>

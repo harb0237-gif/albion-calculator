@@ -51,11 +51,11 @@
 
   /* Page shell: navbar, ads, calculator */
   body { display: block; padding: 0; }
-  .topnav { display: flex; justify-content: center; gap: 6px; padding: 10px; background: #1f1f23; border-bottom: 1px solid #2e2e34; }
-  .topnav a { padding: 9px 16px; border-radius: 8px; color: #a1a1aa; text-decoration: none; font-size: 13px; font-weight: bold; text-align: center; border: 1px solid #2e2e34; }
+  .topnav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 10px; background: #1f1f23; border-bottom: 1px solid #2e2e34; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .topnav a { padding: 9px 14px; border-radius: 8px; color: #a1a1aa; text-decoration: none; font-size: 13px; font-weight: bold; text-align: center; border: 1px solid #2e2e34; }
   .topnav a:hover { color: #f4f4f5; border-color: #f59e0b; }
   .topnav a[aria-current="page"] { background: #f59e0b; border-color: #f59e0b; color: #141417; }
-  @media (max-width: 480px) { .topnav a { flex: 1; padding: 8px 4px; font-size: 12px; } }
+  @media (max-width: 600px) { .topnav { display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px; } .topnav a { padding: 8px 2px; font-size: 11.5px; } }
   .stage { display: flex; justify-content: center; align-items: flex-start; gap: 24px; padding: 12px 15px; }
   .stage > .card { min-width: 0; }
   .side { display: none; position: sticky; top: 16px; width: 160px; flex: none; }
@@ -77,9 +77,12 @@
 <body>
 <div id="app">
 <nav class="topnav" aria-label="Albion tools">
-  <a href="https://harb0237-gif.github.io/albion-calculator/" aria-current="page">Bulk Trade Calculator</a>
-  <a href="https://harb0237-gif.github.io/albion-refining/">Refining Calculator</a>
-  <a href="https://harb0237-gif.github.io/albion-crafting-calculator/">Crafting Calculator</a>
+  <a href="./" aria-current="page">Bulk Trade &amp; Loot</a>
+  <a href="refining.html">Refining</a>
+  <a href="crafting.html">Crafting</a>
+  <a href="black-market.html">Black Market</a>
+  <a href="farming.html">Island Farming</a>
+  <a href="fame.html">Fame &amp; Spec</a>
 </nav>
 
 <div class="top-ads">
