@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Albion Fame Credits & 100-120 Spec Calculator - Made by Harb11</title>
+<meta name="description" content="Free Albion Online elite spec calculator: Combat Fame Credits and silver from level 100 to 120, item power gained, and Auto-Respec, Satchel of Insight and Tome of Insight costs.">
+<link rel="canonical" href="https://harb0237-gif.github.io/albion-calculator/fame.html">
+<meta name="google-site-verification" content="QMU10i5x70Ut2STtgeoij0_3DyF_7GXbS9Ppj83AorY" />
+<style>
+    :root {
+      --bg: #0f0f12;
+      --card: #18181d;
+      --card-alt: #202027;
+      --border: #2e2e38;
+      --text: #f4f4f6;
+      --muted: #9ca3af;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --green: #10b981;
+      --red: #ef4444;
+      --blue: #3b82f6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 14px; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; }
+    
+    /* Page Layout with Side Ads */
+    .page-wrapper { display: flex; justify-content: center; align-items: flex-start; gap: 16px; width: 100%; max-width: 1520px; }
+    .side-ad { width: 160px; min-height: 600px; position: sticky; top: 14px; flex-shrink: 0; display: flex; justify-content: center; align-items: flex-start; border-radius: 10px; overflow: hidden; }
+    @media (max-width: 1420px) { .side-ad { display: none; } }
+
+    .container { width: 100%; max-width: 1140px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+    
+    .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
+    .header h1 { font-size: 18px; color: var(--accent); display: flex; align-items: center; gap: 8px; }
+    select.server-select { background: var(--card-alt); color: var(--accent); border: 1px solid var(--border); padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
+
+    /* Main 2-Column Layout */
+    .main-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 900px) { .main-grid { grid-template-columns: 1fr; } }
+
+    .section { background: var(--card-alt); border: 1px solid var(--border); border-radius: 10px; padding: 13px; margin-bottom: 12px; }
+    .section:last-child { margin-bottom: 0; }
+    .section-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-bottom: 9px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+
+    .btn-group { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 8px; }
+    .btn-opt { flex: 1; min-width: 45px; background: var(--bg); color: var(--muted); border: 1px solid var(--border); padding: 7px 4px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer; text-align: center; transition: 0.15s; }
+    .btn-opt:hover { border-color: #4b5563; color: var(--text); }
+    .btn-opt.active { background: rgba(245, 158, 11, 0.15); border-color: var(--accent); color: var(--accent); }
+    
+    .ench-0.active { border-color: #9ca3af; color: #f3f4f6; background: rgba(156, 163, 175, 0.15); }
+    .ench-1.active { border-color: #10b981; color: #10b981; background: rgba(16, 185, 129, 0.15); }
+    .ench-2.active { border-color: #3b82f6; color: #3b82f6; background: rgba(59, 130, 246, 0.15); }
+    .ench-3.active { border-color: #a855f7; color: #a855f7; background: rgba(168, 85, 247, 0.15); }
+    .ench-4.active { border-color: #f59e0b; color: #f59e0b; background: rgba(245, 158, 11, 0.15); }
+
+    .bonus-banner { background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 8px; padding: 8px 12px; font-size: 12px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 6px; }
+    .bonus-banner strong { color: var(--accent); }
+
+    .recipe-box { display: flex; align-items: center; justify-content: space-around; flex-wrap: wrap; gap: 8px; padding: 4px 0; }
+    .item-card { display: flex; flex-direction: column; align-items: center; text-align: center; width: 110px; }
+    .item-icon-wrap { position: relative; width: 58px; height: 58px; border-radius: 9px; background: var(--bg); border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; margin-bottom: 5px; }
+    .item-icon-wrap img { width: 50px; height: 50px; object-fit: contain; }
+    .item-qty { position: absolute; bottom: -5px; right: -5px; background: var(--accent); color: #000; font-weight: 800; font-size: 10px; padding: 1px 5px; border-radius: 5px; }
+    .item-name { font-size: 11px; color: var(--text); font-weight: 600; line-height: 1.2; }
+    .arrow { font-size: 18px; color: var(--muted); font-weight: bold; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 500px) { .grid-2 { grid-template-columns: 1fr; } }
+    .toggle-group label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    .toggle-row { display: flex; gap: 4px; }
+    .tgl-btn { flex: 1; background: var(--bg); color: var(--muted); border: 1px solid var(--border); padding: 6px 4px; border-radius: 6px; font-size: 11px; cursor: pointer; font-weight: 600; transition: 0.15s; }
+    .tgl-btn.active { background: var(--accent); color: #000; border-color: var(--accent); }
+
+    .p2p-box { display: none; align-items: center; gap: 6px; margin-top: 5px; background: var(--bg); padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .p2p-box span { font-size: 10px; color: var(--muted); white-space: nowrap; }
+    .p2p-box input { width: 55px !important; padding: 3px 5px !important; font-size: 11px !important; text-align: center; }
+
+    .price-row { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 8px; align-items: center; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .price-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    @media (max-width: 500px) { .price-row { grid-template-columns: 1fr; } }
+    .price-label { font-size: 12px; font-weight: 600; }
+    .price-age { font-size: 10px; color: var(--muted); display: block; margin-top: 1px; }
+    input[type="text"], input[type="number"], select.city-select { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 7px 9px; border-radius: 7px; font-size: 12px; font-weight: 600; }
+    input[type="text"]:focus, input[type="number"]:focus, select.city-select:focus { outline: none; border-color: var(--accent); }
+    .sync-btn { background: var(--blue); color: #fff; border: none; padding: 4px 9px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .sync-btn:hover { opacity: 0.9; }
+    .hint-text { font-size: 10px; color: var(--accent); margin-top: 3px; display: block; }
+
+    .results-card { background: linear-gradient(145deg, #1b1b22, #141418); border: 1px solid var(--accent); border-radius: 12px; padding: 14px; }
+    .res-line { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px; color: var(--muted); }
+    .res-line span:last-child { color: var(--text); font-weight: 600; }
+    .profit-box { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .profit-label { font-size: 12px; color: var(--muted); }
+    .profit-val { font-size: 20px; font-weight: 800; color: var(--green); }
+    .profit-val.loss { color: var(--red); }
+    .copy-btn { background: var(--accent); color: #000; border: none; padding: 7px 12px; border-radius: 7px; font-weight: 700; font-size: 12px; cursor: pointer; }
+    .copy-btn:hover { background: var(--accent-hover); }
+    .credits { text-align: center; margin-top: 12px; font-size: 11px; color: var(--muted); }
+    /* Page shell: navbar, ads, calculator */
+  body { display: block; padding: 0; }
+  .topnav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 10px; background: #1f1f23; border-bottom: 1px solid #2e2e34; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .topnav a { padding: 9px 14px; border-radius: 8px; color: #a1a1aa; text-decoration: none; font-size: 13px; font-weight: bold; text-align: center; border: 1px solid #2e2e34; }
+  .topnav a:hover { color: #f4f4f5; border-color: #f59e0b; }
+  .topnav a[aria-current="page"] { background: #f59e0b; border-color: #f59e0b; color: #141417; }
+  @media (max-width: 600px) { .topnav { display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px; } .topnav a { padding: 8px 2px; font-size: 11.5px; } }
+  .stage { display: flex; justify-content: center; align-items: flex-start; gap: 24px; padding: 12px 15px; }
+  .stage > .container { min-width: 0; margin: 0; }
+  .side { display: none; position: sticky; top: 16px; width: 160px; flex: none; }
+  .banners { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 6px 0 24px; }
+  .top-ads { display: flex; justify-content: center; padding-top: 12px; }
+  .ad-slot { display: flex; justify-content: center; max-width: 100%; overflow: hidden; }
+  .ad-slot iframe { border: 0; display: block; }
+  .pc-only { display: none; }
+  @media (min-width: 768px) { .pc-only { display: flex; } .mobile-only { display: none; } }
+  @media (min-width: 1340px) { .side { display: block; } }
+  #adWall { position: fixed; inset: 0; z-index: 999999; background: rgba(10,10,12,0.96); display: none; align-items: center; justify-content: center; padding: 20px; }
+  #adWall.show { display: flex; }
+  #adWall div { background: #1f1f23; border: 1px solid #f59e0b; border-radius: 14px; padding: 26px; max-width: 380px; text-align: center; line-height: 1.6; }
+  .journal-note { font-size: 11px; color: #facc15; margin-top: 8px; }
+  .shop { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin-top: 10px; }
+  .shop div { border: 1px solid var(--accent); border-radius: 8px; padding: 8px; text-align: center; font-size: 11px; }
+  .shop img { width: 48px; height: 48px; } .shop b { display: block; font-size: 20px; } .shop small { display: block; color: var(--muted); }
+  .mini-btn { background: transparent; border: 1px solid var(--border); color: var(--muted); border-radius: 6px; padding: 5px 10px; font-size: 11.5px; cursor: pointer; }
+  .mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .credits .mini-btn { margin-left: 8px; }
+  .header { flex-wrap: wrap; gap: 8px; }
+  .field { width: 100%; box-sizing: border-box; background: var(--bg, #121214); color: inherit; border: 1px solid var(--border); border-radius: 8px; padding: 9px 10px; font: inherit; margin-bottom: 8px; }
+  .lbl { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  .item-head { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+  .item-head img { width: 64px; height: 64px; }
+  .warn { color: #facc15; font-size: 12px; margin-top: 8px; }
+  #liquidity { font-size: 16px; font-weight: 700; }
+  .bar { --gold:#f59e0b; --card:#23252a; --line:#2f323a; --bg:#121316; --text:#e8e9ec; }
+  .bar button, .bar input { font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 7px; padding: 8px 10px; cursor: pointer; }
+  .bar input { width: 100%; min-width: 0; box-sizing: border-box; cursor: text; }
+  .pop img { object-fit: contain; }
+.bar{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#catBtn{background:linear-gradient(#e2c08d,#b98d57);color:#2b1d0e;border-color:#8a6437;font-weight:700;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pop{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:20;background:var(--card);border:1px solid #b98d57;border-radius:8px;box-shadow:0 12px 28px #000a}
+.pop{display:none}.pop.open{display:block}#menu.open{display:grid}.pop button{display:flex;align-items:center;gap:6px;width:100%;text-align:left;border:0;border-radius:0;padding:7px 8px;font-size:12px}
+.pop button.sel,.pop button:hover{background:var(--gold);color:var(--bg)}.pop img{width:30px;height:30px}
+#menu{grid-template-columns:1fr 1fr 1.6fr}#menu div{max-height:340px;overflow-y:auto;border-right:1px solid var(--line)}
+#found{max-height:340px;overflow-y:auto}
+@media(max-width:600px){.bar,#menu{grid-template-columns:1fr}#menu div{max-height:170px;border-bottom:2px solid #b98d57}}
+#jtier{animation:fade .2s}.opt:has(#jtier){animation:fade .2s}@keyframes fade{from{opacity:0;transform:translateY(-4px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+  .food { display: grid; grid-template-columns: 16px 28px minmax(0,1fr) auto minmax(0,72px); gap: 4px; overflow-wrap: anywhere; align-items: center; font-size: 12px; padding: 4px 0; border-bottom: 1px solid var(--border); }
+  .food img { width: 28px; height: 28px; } .food input[type=radio] { width: auto; margin: 0; padding: 0; } .food input[type=number] { width: 100%; box-sizing: border-box; margin: 0; padding: 5px; }
+  .food.best { background: rgba(245,158,11,.12); }
+  .pick { position: relative; margin-bottom: 8px; }
+  .pick button { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; cursor: pointer; color: inherit; font: inherit; }
+  .pick #pickBtn { margin: 0; justify-content: space-between; }
+  .pick img { width: 36px; height: 36px; object-fit: contain; } .pick span.nm { flex: 1; }
+  #pickList { display: none; position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 30; max-height: 340px; overflow-y: auto; background: #1f1f23; border: 1px solid var(--accent); border-radius: 8px; box-shadow: 0 12px 28px #000a; }
+  #pickList.open { display: block; }
+  #pickList button { background: transparent; border: 0; border-bottom: 1px solid var(--border); padding: 5px 10px; }
+  #pickList button:hover, #pickList button.on { background: rgba(245,158,11,.18); }
+  #pickList h4 { margin: 0; padding: 7px 10px; font-size: 11px; color: var(--accent); text-transform: uppercase; }
+  #bonus { font-size: 12.5px; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; }
+  #bonus.on { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+  .qt { width: 100%; border-collapse: collapse; font-size: 12px; } .qt th, .qt td { padding: 5px 3px; border-bottom: 1px solid var(--border); text-align: right; }
+  .qt th:first-child, .qt td:first-child { text-align: left; } .qt tr.best { background: rgba(245,158,11,.15); } .qt input { width: 58px; margin: 0; padding: 4px; }
+  input[type=range] { width: 100%; } .main-grid > * { min-width: 0; }
+</style>
+</head>
+<body>
+
+<div id="app">
+<nav class="topnav" aria-label="Albion tools">
+  <a href="./">Bulk Trade &amp; Loot</a>
+  <a href="refining.html">Refining</a>
+  <a href="crafting.html">Crafting</a>
+  <a href="black-market.html">Black Market</a>
+  <a href="farming.html">Island Farming</a>
+  <a href="fame.html" aria-current="page">Fame &amp; Spec</a>
+</nav>
+
+<div class="top-ads">
+  <div class="ad-slot pc-only" data-key="d4f632f97da259185c339f909c1c4c8a" data-w="728" data-h="90" data-media="(min-width: 768px)" style="width:728px;height:90px"></div>
+  <div class="ad-slot mobile-only" data-key="b19e73e042942a19e51582d86ad1ee7b" data-w="320" data-h="50" data-media="(max-width: 767.98px)" style="width:320px;height:50px"></div>
+</div>
+<div class="stage">
+<aside class="side"><div class="ad-slot " data-key="0b38a767d179134f33b1b8643d402f2e" data-w="160" data-h="600" data-media="(min-width: 1340px)" style="width:160px;height:600px"></div></aside>
+  <!-- Main Calculator Container -->
+  <div class="container">
+  <div class="header">
+    <h1>⭐ Albion Fame &amp; Spec (100–120)</h1>
+    <button type="button" class="mini-btn" id="resetBtn">↺ Reset Settings</button>
+    <select id="server" class="server-select" aria-label="Server"><option value="europe">Server: EU</option><option value="west">Server: Americas</option><option value="east">Server: Asia</option></select>
+  </div>
+  <div class="main-grid">
+    <div>
+      <div class="section">
+        <div class="section-title">1. Gear &amp; Levels</div>
+        <label class="lbl" for="gear">Gear type</label><select id="gear" class="field"><option>Weapon</option><option>Armor</option><option>Helmet</option><option>Shoes</option><option>Off-hand</option></select>
+        <label class="lbl" for="artifact">Item kind</label><select id="artifact" class="field"><option value="0">Standard item</option><option value="1">Artifact item</option></select>
+        <label class="lbl" for="from">Current level: <b id="fromOut"></b></label><input type="range" id="fromR" min="100" max="119" aria-label="Current level slider"><input id="from" class="field" type="number" min="100" max="119">
+        <label class="lbl" for="to">Target level: <b id="toOut"></b></label><input type="range" id="toR" min="101" max="120" aria-label="Target level slider"><input id="to" class="field" type="number" min="101" max="120">
+        <label class="lbl" for="exact">Exact Fame Credits from your Destiny Board (optional, replaces the estimate)</label><input id="exact" class="field" type="number" min="0" placeholder="Leave empty to use the estimate">
+      </div>
+      <div class="section">
+        <div class="section-title">2. Silver Rates (editable)</div>
+        <label class="lbl" for="apply">Silver per credit to apply it (elite levels)</label><input id="apply" class="field" type="number" min="0" step="0.01">
+        <label class="lbl" for="respec">Silver per credit earned with Auto-Respec</label><input id="respec" class="field" type="number" min="0" step="0.01">
+        <label class="lbl" for="tome">Tradable Adept's Tome price (10,000 fame) <span id="status"></span></label><input id="tome" class="field" type="number" min="0">
+        <button type="button" class="sync-btn" id="sync">🔄 Sync Tome Price</button>
+      </div>
+    </div>
+    <div>
+      <div class="results-card">
+        <div id="lines"></div>
+        <div class="profit-box"><div><div class="profit-label">SILVER TO APPLY CREDITS</div><div class="profit-val" id="silver"></div></div></div>
+        <div class="warn" id="warn"></div>
+      </div>
+      <div class="section">
+        <div class="section-title">3. Ways to Earn the Credits</div>
+        <div style="overflow-x:auto"><table class="qt"><thead><tr><th>Method</th><th>Total silver</th><th>Fame to farm</th></tr></thead><tbody id="methods"></tbody></table></div>
+        <div class="price-age">Total silver includes applying the credits. ★ marks the lowest total that still cuts the fame you must farm compared with plain Auto-Respec.</div>
+      </div>
+      <div class="section">
+        <div class="section-title">Satchel of Insight values (editable)</div>
+        <table class="qt"><thead><tr><th>Satchel</th><th>Bonus fame %</th><th>Silver per bonus fame</th></tr></thead><tbody id="satchels"></tbody></table>
+        <div class="price-age">T5–T8 come from a test-server post; T4 is a guess. Check your satchel in game. Its purchase price is not included.</div>
+      </div>
+    </div>
+  </div>
+  <div class="price-age">The full 100–120 weapon total comes from community data; the split between levels, and the Armor and Helmet totals, are estimates.</div>
+  <div class="credits">Made by Harb11 <button type="button" class="mini-btn" id="shareBtn">🔗 Share Tool</button></div>
+</div>
+<aside class="side"><div class="ad-slot " data-key="7b0d60edc437c007793b96d164c8ea00" data-w="160" data-h="300" data-media="(min-width: 1340px)" style="width:160px;height:300px"></div></aside>
+</div>
+<div class="banners">
+  <div class="ad-slot pc-only" data-key="39c078e2312d364e84224fc845286f9d" data-w="468" data-h="60" data-media="(min-width: 768px)" style="width:468px;height:60px"></div>
+  <div class="ad-slot " data-key="b55bd51f00e52a051276033a131c4af0" data-w="300" data-h="250" data-media="all" style="width:300px;height:250px"></div>
+</div>
+</div>
+
+<div id="adWall" role="alertdialog" aria-modal="true" aria-labelledby="wallTitle">
+  <div>
+    <h2 id="wallTitle">Ad blocker detected</h2>
+    <p>This tool is free and supported by ads. Please disable your ad blocker for this site, then refresh the page.</p>
+    <button class="sync-btn" onclick="location.reload()">Refresh Page</button>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id), fmt=n=>Math.round(n).toLocaleString('en-US');
+// Elite fame 101,729,060; a weapon needs half that in credits. Other slots relative to a weapon.
+const ELITE_FAME=101729060, WEAPON=ELITE_FAME/2, FIRST=1027392;
+const SLOT={Weapon:[1,''],Armor:[.5,'estimated'],Helmet:[.25,'estimated'],Shoes:[.25,''],'Off-hand':[.2,'']};
+// per-level split: rises evenly from FIRST and adds up to the whole total
+const STEP=(ELITE_FAME-20*FIRST)/190;
+const share=(a,b)=>{let t=0;for(let l=a+1;l<=b;l++)t+=FIRST+STEP*(l-101);return t/ELITE_FAME};
+const PREFS='harb11.fame.prefs', SHARED='harb11.shared';
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}};
+const DEF={gear:'Weapon',artifact:'0',from:100,to:120,apply:.3,respec:.9,server:'europe',sat:[[40,1.25],[44.47,1.23],[49.53,1.21],[55.3,1.19],[61.88,1.17]]};
+let sat, seq=0;
+function save(){
+  try{localStorage.setItem(PREFS,JSON.stringify({gear:$('gear').value,artifact:$('artifact').value,from:+$('from').value,to:+$('to').value,apply:+$('apply').value,respec:+$('respec').value,sat}));
+  localStorage.setItem(SHARED,JSON.stringify({...load(SHARED),server:$('server').value}))}catch(e){}
+}
+function calc(){
+  const from=Math.min(119,Math.max(100,+$('from').value||100)),to=Math.min(120,Math.max(100,+$('to').value||120));
+  const levels=Math.max(0,to-from),[factor,note]=SLOT[$('gear').value];
+  const estimate=WEAPON*factor*share(from,to),exact=+$('exact').value,credits=exact>0?exact:estimate;
+  const apply=+$('apply').value||0,respec=+$('respec').value||0,tome=+$('tome').value||0;
+  const art=$('artifact').value==='1';
+  $('fromOut').textContent=from;$('toOut').textContent=to;
+  // a slot that needs fewer credits also earns fewer, so the fame needed scales from the weapon figure
+  const fame=credits/factor/0.8, applySilver=credits*apply, respecSilver=credits*respec;
+  const rows=[['Levels',levels],['Combat Fame Credits'+(exact>0?' (yours)':note?' ('+note+')':''),fmt(credits)],['Item Power, this item','+'+(levels*(art?2.1:2.2)).toFixed(1)],['Item Power, other items in the line','+'+(levels*(art?.1:.2)).toFixed(1)]];
+  $('lines').innerHTML=rows.map(([a,b])=>`<div class="res-line"><span>${a}</span><span>${b}</span></div>`).join('');
+  $('silver').textContent=fmt(applySilver)+' Silver';
+  const methods=[{n:'Auto-Respec OFF (farm only)',silver:applySilver,fame:fame*4},{n:'Auto-Respec ON',silver:applySilver+respecSilver,fame}];
+  sat.forEach(([bonus,cost],i)=>{const farm=fame/(1+bonus/100);methods.push({n:`Auto-Respec + T${i+4} Satchel`,silver:applySilver+respecSilver+(fame-farm)*cost,fame:farm})});
+  if(tome>0){const count=Math.ceil(fame/10000);methods.push({n:`Auto-Respec + ${fmt(count)} Tomes`,silver:applySilver+respecSilver+count*tome,fame:0})}
+  const best=methods.filter(m=>m.fame<fame).sort((a,b)=>a.silver-b.silver)[0];
+  $('methods').innerHTML=methods.map(m=>`<tr class="${m===best?'best':''}"><td>${m===best?'★ ':''}${m.n}</td><td>${fmt(m.silver)}</td><td>${fmt(m.fame)}</td></tr>`).join('');
+  $('warn').textContent=!levels?'⚠️ Target level must be higher than current level.':tome?'':'Add a tome price to compare Tomes of Insight.';
+}
+const drawSat=()=>$('satchels').innerHTML=sat.map((r,i)=>`<tr><td>T${i+4}</td>${r.map((v,j)=>`<td><input class="field" type="number" min="0" step="0.01" data-i="${i}" data-j="${j}" value="${v}" aria-label="T${i+4} satchel ${j?'silver per fame':'bonus percent'}"></td>`).join('')}</tr>`).join('');
+async function sync(){
+  const mine=++seq;$('status').textContent='· loading…';
+  try{
+    const r=await fetch(`https://${$('server').value}.albion-online-data.com/api/v2/stats/prices/T4_SKILLBOOK_STANDARD.json?locations=Bridgewatch,Fort%20Sterling,Lymhurst,Martlock,Thetford,Caerleon&qualities=1`);
+    if(!r.ok)throw new Error();
+    const list=(await r.json()).filter(a=>a.sell_price_min>0).sort((a,b)=>a.sell_price_min-b.sell_price_min);
+    if(mine!==seq)return;
+    $('tome').value=list[0]?.sell_price_min||'';$('status').textContent=list[0]?`· cheapest in ${list[0].city}`:'· no data, enter manually';
+  }catch(e){if(mine!==seq)return;$('status').textContent='· sync failed, enter manually'}
+  calc();
+}
+function setLevels(changed){
+  let a=+$('from').value,b=+$('to').value;
+  if(b<=a){if(changed==='from')b=Math.min(120,a+1);else a=Math.max(100,b-1)}
+  $('from').value=$('fromR').value=a;$('to').value=$('toR').value=b;
+}
+function apply(p){
+  ['gear','artifact','from','to','apply','respec','server'].forEach(k=>$(k).value=p[k]);
+  sat=p.sat.map(r=>[...r]);$('exact').value='';$('tome').value='';setLevels('from');drawSat();calc();sync();
+}
+function start(){
+  const sh=load(SHARED),p={...DEF,...load(PREFS)};
+  if(['europe','west','east'].includes(sh.server))p.server=sh.server;
+  apply(p);
+}
+['from','to'].forEach(k=>{
+  $(k+'R').oninput=()=>{$(k).value=$(k+'R').value;setLevels(k);$('exact').value='';save();calc()};
+  $(k).onchange=()=>{$(k).value=Math.min(+$(k).max,Math.max(+$(k).min,Math.round(+$(k).value)||+$(k).min));setLevels(k);$('exact').value='';save();calc()};
+});
+$('gear').onchange=$('artifact').onchange=()=>{$('exact').value='';save();calc()};
+['exact','apply','respec','tome'].forEach(k=>$(k).oninput=()=>{save();calc()});
+$('satchels').oninput=e=>{sat[e.target.dataset.i][e.target.dataset.j]=+e.target.value;save();calc()};
+$('server').onchange=()=>{save();$('tome').value='';calc();sync()};
+$('sync').onclick=sync;
+$('resetBtn').onclick=()=>{apply(DEF);save()};
+$('shareBtn').onclick=()=>{const b=$('shareBtn'),url=location.origin+location.pathname;navigator.clipboard.writeText(url).then(()=>{b.textContent='✅ Link Copied!';setTimeout(()=>b.textContent='🔗 Share Tool',1500)},()=>prompt('Copy this link:',url))};
+addEventListener('pageshow',e=>{if(e.persisted)start()});
+start();
+</script>
+<script>
+  // Each ad runs in its own iframe, so every atOptions stays separate.
+  // Only slots that fit the current screen are loaded, once.
+  const IS_CRAWLER = /Googlebot|Google-InspectionTool|Bingbot|Slurp|DuckDuckBot|YandexBot/i.test(navigator.userAgent);
+  function showAdWall() {
+    if (!navigator.onLine || IS_CRAWLER) return; // offline or search crawler
+    document.getElementById('adWall').classList.add('show');
+    document.getElementById('app').inert = true;
+    document.documentElement.style.overflow = 'hidden';
+    document.querySelector('#adWall button').focus();
+  }
+  window.adFailed = showAdWall; // called when an ad script cannot load
+
+  function loadAd(slot) {
+    const { key, w, h, media } = slot.dataset;
+    if (slot.firstChild || !matchMedia(media).matches) return;
+    const frame = document.createElement('iframe');
+    frame.title = 'Advertisement';
+    frame.width = w; frame.height = h;
+    frame.setAttribute('frameborder', '0');
+    frame.setAttribute('scrolling', 'no');
+    frame.srcdoc = `<body style="margin:0"><script>atOptions={'key':'${key}','format':'iframe','height':${h},'width':${w},'params':{}};<\/script>`
+      + `<script data-cfasync="false" src="https://bauval.org/22/${key}" onerror="parent.adFailed()"><\/script></body>`;
+    slot.appendChild(frame);
+  }
+  const slots = document.querySelectorAll('.ad-slot');
+  const loadAds = () => slots.forEach(loadAd);
+  ['(min-width: 768px)', '(min-width: 1340px)'].forEach(q => matchMedia(q).addEventListener('change', loadAds));
+  loadAds();
+
+  // Second check: blockers that hide ad elements instead of blocking the script
+  window.addEventListener('load', () => {
+    const bait = document.createElement('div');
+    bait.className = 'adsbox ad-banner adsbygoogle';
+    bait.style.cssText = 'position:absolute;left:-999px;width:10px;height:10px';
+    document.body.appendChild(bait);
+    setTimeout(() => {
+      const hidden = el => { const c = getComputedStyle(el); return c.display === 'none' || c.visibility === 'hidden'; };
+      const slotHidden = [...slots].some(el => matchMedia(el.dataset.media).matches && hidden(el));
+      if (hidden(bait) || slotHidden) showAdWall();
+      bait.remove();
+    }, 2000);
+  });
+</script>
+<script data-cfasync="false" src="https://bauval.org/14/f7c232f977a65376d008a1d44b59db50" onerror="adFailed()"></script>
+</body>
+</html>
